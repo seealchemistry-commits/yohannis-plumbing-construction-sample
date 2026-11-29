@@ -74,7 +74,7 @@ test('validateTechnicianApplicationInput validates technician name, phone, exper
     {
       fullName: 'Abebe Tadesse',
       experience: en.maintenancePage.technicianForm.experienceOptions[1],
-      specialty: en.maintenancePage.technicianForm.specialtyOptions[0],
+      specialty: 'Pipe Installation & Water Heaters',
       phone: '+251912453752',
       area: 'CMC',
     },

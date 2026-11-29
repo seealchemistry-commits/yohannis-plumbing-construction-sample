@@ -7,18 +7,12 @@ import {
   ArrowLeft,
   Building2,
   CheckCircle2,
-  MessageCircle,
-  Phone,
   Send,
-  ShieldCheck,
-  UserCheck,
   Wrench,
 } from 'lucide-react';
 import { COMPANY_INFO } from '@/lib/data/catalog';
 import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
 import {
-  buildTelegramHandoffUrl,
-  buildWhatsAppHandoffUrl,
   formatClientMaintenanceSummary,
   formatTechnicianApplicationSummary,
   validateClientMaintenanceInput,
@@ -31,8 +25,6 @@ import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 import SiteHeader from './SiteHeader';
 
 type MaintenanceTab = 'client' | 'technician';
-
-const HIGHLIGHT_ICONS = [UserCheck, Building2, ShieldCheck] as const;
 
 function MaintenancePageContent() {
   const { locale, t } = useLanguage();
@@ -59,12 +51,11 @@ function MaintenancePageContent() {
   const [clientSubmitError, setClientSubmitError] = useState<string | null>(null);
   const [clientSubmitting, setClientSubmitting] = useState(false);
   const [clientRefId, setClientRefId] = useState<string | null>(null);
-  const [lastClientSummary, setLastClientSummary] = useState('');
 
   // Technician Staffing Application state
   const [techName, setTechName] = useState('');
   const [experienceIdx, setExperienceIdx] = useState(1);
-  const [specialtyIdx, setSpecialtyIdx] = useState(0);
+  const [techSpecialty, setTechSpecialty] = useState('');
   const [techPhone, setTechPhone] = useState('');
   const [techArea, setTechArea] = useState('');
   const [techErrors, setTechErrors] = useState<
@@ -73,7 +64,6 @@ function MaintenancePageContent() {
   const [techSubmitError, setTechSubmitError] = useState<string | null>(null);
   const [techSubmitting, setTechSubmitting] = useState(false);
   const [techRefId, setTechRefId] = useState<string | null>(null);
-  const [lastTechSummary, setLastTechSummary] = useState('');
 
   const currentClientInput: ClientMaintenanceFormInput = {
     facilityType: copy.clientForm.facilityTypes[facilityIdx] ?? copy.clientForm.facilityTypes[0],
@@ -90,17 +80,10 @@ function MaintenancePageContent() {
     experience:
       copy.technicianForm.experienceOptions[experienceIdx] ??
       copy.technicianForm.experienceOptions[0],
-    specialty:
-      copy.technicianForm.specialtyOptions[specialtyIdx] ??
-      copy.technicianForm.specialtyOptions[0],
+    specialty: techSpecialty,
     phone: techPhone,
     area: techArea,
   };
-
-  const liveClientSummary =
-    lastClientSummary || formatClientMaintenanceSummary(currentClientInput);
-  const liveTechSummary =
-    lastTechSummary || formatTechnicianApplicationSummary(currentTechInput);
 
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,7 +122,6 @@ function MaintenancePageContent() {
         return;
       }
 
-      setLastClientSummary(summary);
       setClientRefId(data.contact.id);
       setLocation('');
       setContactName('');
@@ -189,9 +171,9 @@ function MaintenancePageContent() {
         return;
       }
 
-      setLastTechSummary(summary);
       setTechRefId(data.contact.id);
       setTechName('');
+      setTechSpecialty('');
       setTechPhone('');
       setTechArea('');
     } catch {
@@ -201,67 +183,69 @@ function MaintenancePageContent() {
     }
   };
 
+  const fieldClassName =
+    'mt-2 min-h-[46px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D11] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-150 hover:border-white/[0.22] focus:border-[#D4AF37] focus:bg-[#0D1016] focus:ring-2 focus:ring-[#D4AF37]/20 focus:shadow-[0_0_18px_rgba(212,175,55,0.12)] focus:outline-none';
+
   return (
     <div className="min-h-screen bg-[#0B0D10] text-[#F5F2EB]">
       <SiteHeader />
 
       <main>
-        {/* Top Intro & Overview */}
-        <section className="border-b border-white/[0.08] bg-[#0B0D10] py-12 lg:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+        {/* Elevated Dark & Gold Hero Header */}
+        <section className="relative overflow-hidden border-b border-[#D4AF37]/15 bg-[#090B0E] py-10 sm:py-12 lg:py-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(212,175,55,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(212,175,55,0.045)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_75%_85%_at_50%_35%,#000_45%,transparent_100%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(212,175,55,0.14),rgba(212,175,55,0.03)_45%,transparent_75%)]"
+          />
+
+          <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#D4AF37] transition-colors hover:text-[#F59E0B]"
+              className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#D4AF37]/90 transition-colors hover:text-[#F5D77F]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{copy.backHomeLabel}</span>
             </Link>
 
-            <div className="mt-5 max-w-3xl">
-              <p className="text-xs font-semibold tracking-[0.08em] text-[#D4AF37] uppercase">
+            <div className="mt-6">
+              <p className="text-[11px] font-bold tracking-[0.16em] text-[#D4AF37] uppercase">
                 {copy.eyebrow}
               </p>
-              <h1 className="mt-2.5 text-balance text-3xl font-bold leading-[1.18] tracking-tight text-[#F8FAFC] sm:text-4xl">
-                {copy.headline}
-              </h1>
-              <p className="mt-3.5 text-sm leading-[1.7] text-[#CBD5E1] sm:text-base">
+
+              <div className="mt-2.5 flex items-stretch gap-3.5 sm:gap-4">
+                <span
+                  aria-hidden="true"
+                  className="w-1 shrink-0 rounded-full bg-gradient-to-b from-[#F5D77F] via-[#D4AF37] to-[#8C6D1F] shadow-[0_0_14px_rgba(212,175,55,0.45)]"
+                />
+                <h1 className="text-balance text-2xl font-bold leading-[1.2] tracking-tight text-[#F8FAFC] sm:text-4xl">
+                  {copy.headline}
+                </h1>
+              </div>
+
+              <p className="mt-4 max-w-2xl text-sm leading-[1.75] text-[#CBD5E1] sm:text-[15px]">
                 {copy.subcopy}
               </p>
-            </div>
-
-            {/* 3 Clean Value Pillars */}
-            <div className="mt-8 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-              {copy.highlights.map((item, idx) => {
-                const Icon = HIGHLIGHT_ICONS[idx] ?? ShieldCheck;
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-white/[0.08] bg-[#111214] p-4 transition-colors hover:border-[#D4AF37]/45"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#F59E0B]/25 bg-[#F59E0B]/10">
-                        <Icon className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-                      </div>
-                      <h2 className="text-sm font-bold text-[#F8FAFC]">{item.title}</h2>
-                    </div>
-                    <p className="mt-2 text-xs leading-[1.55] text-[#A1A8B3]">
-                      {item.detail}
-                    </p>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </section>
 
-        {/* Two-Tab Forms Section */}
-        <section className="border-b border-white/[0.08] bg-[#0E1014] py-12 lg:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
-            {/* Clean Tabs */}
+        {/* Two-Tab Segmented Control & Elevated Form Card */}
+        <section className="relative border-b border-white/[0.08] bg-[#0B0D10] py-10 sm:py-12 lg:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,rgba(212,175,55,0.06),transparent_75%)]"
+          />
+
+          <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            {/* Refined Segmented Pill Control */}
             <div
               role="tablist"
               aria-label={copy.eyebrow}
-              className="grid grid-cols-1 gap-2.5 rounded-2xl border border-white/[0.08] bg-[#111214] p-2 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#11141A]/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:grid-cols-2"
             >
               <button
                 type="button"
@@ -269,10 +253,10 @@ function MaintenancePageContent() {
                 aria-selected={activeTab === 'client'}
                 data-testid="tab-client-maintenance"
                 onClick={() => setActiveTab('client')}
-                className={`flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
+                className={`flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 sm:text-sm ${
                   activeTab === 'client'
-                    ? 'bg-[#D4AF37] text-[#0B0D10]'
-                    : 'text-[#CBD5E1] hover:bg-[#16181D] hover:text-[#F8FAFC]'
+                    ? 'bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C89F2B] text-[#0B0D10] shadow-[0_6px_20px_rgba(212,175,55,0.28)]'
+                    : 'text-[#CBD5E1] hover:bg-white/[0.04] hover:text-[#F8FAFC]'
                 }`}
               >
                 <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -285,10 +269,10 @@ function MaintenancePageContent() {
                 aria-selected={activeTab === 'technician'}
                 data-testid="tab-technician-apply"
                 onClick={() => setActiveTab('technician')}
-                className={`flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
+                className={`flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 sm:text-sm ${
                   activeTab === 'technician'
-                    ? 'bg-[#D4AF37] text-[#0B0D10]'
-                    : 'text-[#CBD5E1] hover:bg-[#16181D] hover:text-[#F8FAFC]'
+                    ? 'bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C89F2B] text-[#0B0D10] shadow-[0_6px_20px_rgba(212,175,55,0.28)]'
+                    : 'text-[#CBD5E1] hover:bg-white/[0.04] hover:text-[#F8FAFC]'
                 }`}
               >
                 <Wrench className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -296,27 +280,24 @@ function MaintenancePageContent() {
               </button>
             </div>
 
-            {/* Active Tab Panel */}
+            {/* Active Tab Form Card */}
             <div
               role="tabpanel"
-              className="mt-6 rounded-2xl border border-white/[0.1] bg-[#111214] p-6 sm:p-8"
+              className="relative mt-6 overflow-hidden rounded-2xl border border-[#D4AF37]/25 bg-[#11141A] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(212,175,55,0.18)] sm:p-8 lg:p-9"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent"
+              />
+
               {activeTab === 'client' ? (
                 <form
                   onSubmit={handleClientSubmit}
                   noValidate
+                  aria-label={copy.clientForm.title}
                   data-testid="client-maintenance-form"
                   className="space-y-5"
                 >
-                  <div className="border-b border-white/[0.08] pb-4">
-                    <h2 className="text-xl font-bold text-[#F8FAFC]">
-                      {copy.clientForm.title}
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-[1.65] text-[#A1A8B3] sm:text-sm">
-                      {copy.clientForm.subtitle}
-                    </p>
-                  </div>
-
                   {clientSubmitError && (
                     <p
                       role="alert"
@@ -352,11 +333,11 @@ function MaintenancePageContent() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="client-facility-type"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.clientForm.facilityTypeLabel}
                       </label>
@@ -364,7 +345,7 @@ function MaintenancePageContent() {
                         id="client-facility-type"
                         value={facilityIdx}
                         onChange={(e) => setFacilityIdx(Number(e.target.value))}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] focus:border-[#D4AF37] focus:outline-none"
+                        className={fieldClassName}
                       >
                         {copy.clientForm.facilityTypes.map((label, idx) => (
                           <option key={label} value={idx}>
@@ -377,7 +358,7 @@ function MaintenancePageContent() {
                     <div>
                       <label
                         htmlFor="client-engagement-type"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.clientForm.engagementTypeLabel}
                       </label>
@@ -385,7 +366,7 @@ function MaintenancePageContent() {
                         id="client-engagement-type"
                         value={engagementIdx}
                         onChange={(e) => setEngagementIdx(Number(e.target.value))}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] focus:border-[#D4AF37] focus:outline-none"
+                        className={fieldClassName}
                       >
                         {copy.clientForm.engagementTypes.map((label, idx) => (
                           <option key={label} value={idx}>
@@ -396,11 +377,11 @@ function MaintenancePageContent() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="client-contact-name"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.clientForm.contactNameLabel}
                       </label>
@@ -410,10 +391,10 @@ function MaintenancePageContent() {
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder={copy.clientForm.contactNamePlaceholder}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                        className={fieldClassName}
                       />
                       {clientErrors.contactName && (
-                        <p className="mt-1 text-xs text-red-400">
+                        <p className="mt-1.5 text-xs text-red-400">
                           {clientErrors.contactName}
                         </p>
                       )}
@@ -422,7 +403,7 @@ function MaintenancePageContent() {
                     <div>
                       <label
                         htmlFor="client-phone"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.clientForm.phoneLabel}
                       </label>
@@ -432,10 +413,10 @@ function MaintenancePageContent() {
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         placeholder={copy.clientForm.phonePlaceholder}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                        className={`${fieldClassName} font-mono`}
                       />
                       {clientErrors.phone && (
-                        <p className="mt-1 text-xs text-red-400">
+                        <p className="mt-1.5 text-xs text-red-400">
                           {clientErrors.phone}
                         </p>
                       )}
@@ -445,7 +426,7 @@ function MaintenancePageContent() {
                   <div>
                     <label
                       htmlFor="client-location"
-                      className="block text-xs font-semibold text-[#F8FAFC]"
+                      className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                     >
                       {copy.clientForm.locationLabel}
                     </label>
@@ -455,10 +436,10 @@ function MaintenancePageContent() {
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder={copy.clientForm.locationPlaceholder}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                      className={fieldClassName}
                     />
                     {clientErrors.location && (
-                      <p className="mt-1 text-xs text-red-400">
+                      <p className="mt-1.5 text-xs text-red-400">
                         {clientErrors.location}
                       </p>
                     )}
@@ -467,7 +448,7 @@ function MaintenancePageContent() {
                   <div>
                     <label
                       htmlFor="client-notes"
-                      className="block text-xs font-semibold text-[#F8FAFC]"
+                      className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                     >
                       {copy.clientForm.notesLabel}
                     </label>
@@ -477,16 +458,16 @@ function MaintenancePageContent() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={copy.clientForm.notesPlaceholder}
-                      className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#0B0D11] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-150 hover:border-white/[0.22] focus:border-[#D4AF37] focus:bg-[#0D1016] focus:ring-2 focus:ring-[#D4AF37]/20 focus:shadow-[0_0_18px_rgba(212,175,55,0.12)] focus:outline-none"
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="border-t border-white/[0.08] pt-5">
                     <button
                       type="submit"
                       disabled={clientSubmitting}
                       data-testid="client-maintenance-submit"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-2.5 text-sm font-bold text-[#0B0D10] transition-colors hover:bg-[#E5C158] disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C89F2B] px-6 py-2.5 text-sm font-bold text-[#0B0D10] shadow-[0_8px_24px_rgba(212,175,55,0.24)] transition-all hover:brightness-105 hover:shadow-[0_10px_28px_rgba(212,175,55,0.36)] disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>
@@ -495,60 +476,16 @@ function MaintenancePageContent() {
                           : copy.clientForm.submitBtn}
                       </span>
                     </button>
-
-                    <a
-                      href={buildTelegramHandoffUrl(
-                        COMPANY_INFO.telegramHref,
-                        liveClientSummary
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="client-telegram-handoff"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
-                    >
-                      <Send className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-                      <span>{copy.clientForm.telegramBtn}</span>
-                    </a>
-
-                    <a
-                      href={buildWhatsAppHandoffUrl(
-                        COMPANY_INFO.whatsappBaseUrl,
-                        liveClientSummary
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="client-whatsapp-handoff"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#25D366]/60 hover:text-[#25D366]"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
-                      <span>{copy.clientForm.whatsappBtn}</span>
-                    </a>
-
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#D4AF37]/50 hover:text-[#F8FAFC]"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-                      <span className="tabular-nums">{copy.clientForm.callBtn}</span>
-                    </a>
                   </div>
                 </form>
               ) : (
                 <form
                   onSubmit={handleTechSubmit}
                   noValidate
+                  aria-label={copy.technicianForm.title}
                   data-testid="technician-apply-form"
                   className="space-y-5"
                 >
-                  <div className="border-b border-white/[0.08] pb-4">
-                    <h2 className="text-xl font-bold text-[#F8FAFC]">
-                      {copy.technicianForm.title}
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-[1.65] text-[#A1A8B3] sm:text-sm">
-                      {copy.technicianForm.subtitle}
-                    </p>
-                  </div>
-
                   {techSubmitError && (
                     <p
                       role="alert"
@@ -584,11 +521,11 @@ function MaintenancePageContent() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="tech-full-name"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.technicianForm.fullNameLabel}
                       </label>
@@ -598,10 +535,10 @@ function MaintenancePageContent() {
                         value={techName}
                         onChange={(e) => setTechName(e.target.value)}
                         placeholder={copy.technicianForm.fullNamePlaceholder}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                        className={fieldClassName}
                       />
                       {techErrors.fullName && (
-                        <p className="mt-1 text-xs text-red-400">
+                        <p className="mt-1.5 text-xs text-red-400">
                           {techErrors.fullName}
                         </p>
                       )}
@@ -610,7 +547,7 @@ function MaintenancePageContent() {
                     <div>
                       <label
                         htmlFor="tech-phone"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.technicianForm.phoneLabel}
                       </label>
@@ -620,21 +557,21 @@ function MaintenancePageContent() {
                         value={techPhone}
                         onChange={(e) => setTechPhone(e.target.value)}
                         placeholder={copy.technicianForm.phonePlaceholder}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                        className={`${fieldClassName} font-mono`}
                       />
                       {techErrors.phone && (
-                        <p className="mt-1 text-xs text-red-400">
+                        <p className="mt-1.5 text-xs text-red-400">
                           {techErrors.phone}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="tech-experience"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.technicianForm.experienceLabel}
                       </label>
@@ -642,7 +579,7 @@ function MaintenancePageContent() {
                         id="tech-experience"
                         value={experienceIdx}
                         onChange={(e) => setExperienceIdx(Number(e.target.value))}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] focus:border-[#D4AF37] focus:outline-none"
+                        className={fieldClassName}
                       >
                         {copy.technicianForm.experienceOptions.map((label, idx) => (
                           <option key={label} value={idx}>
@@ -655,29 +592,30 @@ function MaintenancePageContent() {
                     <div>
                       <label
                         htmlFor="tech-specialty"
-                        className="block text-xs font-semibold text-[#F8FAFC]"
+                        className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                       >
                         {copy.technicianForm.specialtyLabel}
                       </label>
-                      <select
+                      <input
                         id="tech-specialty"
-                        value={specialtyIdx}
-                        onChange={(e) => setSpecialtyIdx(Number(e.target.value))}
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] focus:border-[#D4AF37] focus:outline-none"
-                      >
-                        {copy.technicianForm.specialtyOptions.map((label, idx) => (
-                          <option key={label} value={idx}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
+                        type="text"
+                        value={techSpecialty}
+                        onChange={(e) => setTechSpecialty(e.target.value)}
+                        placeholder={copy.technicianForm.specialtyPlaceholder}
+                        className={fieldClassName}
+                      />
+                      {techErrors.specialty && (
+                        <p className="mt-1.5 text-xs text-red-400">
+                          {techErrors.specialty}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div>
                     <label
                       htmlFor="tech-area"
-                      className="block text-xs font-semibold text-[#F8FAFC]"
+                      className="block text-xs font-semibold tracking-[0.02em] text-[#E2E8F0]"
                     >
                       {copy.technicianForm.areaLabel}
                     </label>
@@ -687,16 +625,16 @@ function MaintenancePageContent() {
                       value={techArea}
                       onChange={(e) => setTechArea(e.target.value)}
                       placeholder={copy.technicianForm.areaPlaceholder}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D10] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                      className={fieldClassName}
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="border-t border-white/[0.08] pt-5">
                     <button
                       type="submit"
                       disabled={techSubmitting}
                       data-testid="technician-apply-submit"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-2.5 text-sm font-bold text-[#0B0D10] transition-colors hover:bg-[#E5C158] disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C89F2B] px-6 py-2.5 text-sm font-bold text-[#0B0D10] shadow-[0_8px_24px_rgba(212,175,55,0.24)] transition-all hover:brightness-105 hover:shadow-[0_10px_28px_rgba(212,175,55,0.36)] disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>
@@ -705,40 +643,6 @@ function MaintenancePageContent() {
                           : copy.technicianForm.submitBtn}
                       </span>
                     </button>
-
-                    <a
-                      href={buildTelegramHandoffUrl(
-                        COMPANY_INFO.telegramHref,
-                        liveTechSummary
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
-                    >
-                      <Send className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-                      <span>{copy.technicianForm.telegramBtn}</span>
-                    </a>
-
-                    <a
-                      href={buildWhatsAppHandoffUrl(
-                        COMPANY_INFO.whatsappBaseUrl,
-                        liveTechSummary
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#25D366]/60 hover:text-[#25D366]"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
-                      <span>{copy.technicianForm.whatsappBtn}</span>
-                    </a>
-
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0B0D10] px-4 py-2.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#D4AF37]/50 hover:text-[#F8FAFC]"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-                      <span className="tabular-nums">{copy.technicianForm.callBtn}</span>
-                    </a>
                   </div>
                 </form>
               )}

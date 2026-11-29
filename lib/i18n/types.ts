@@ -222,6 +222,12 @@ export interface TranslationDictionary {
       unifiedTitle: string;
       unifiedSummary: string;
       requestQuoteBtn: string;
+      panelTitle: string;
+      panelStages: [
+        { step: string; label: string },
+        { step: string; label: string },
+        { step: string; label: string }
+      ];
     };
     whyChooseUs: {
       eyebrow: string;
@@ -557,18 +563,12 @@ export interface TranslationDictionary {
     backHomeLabel: string;
     tabClientLabel: string;
     tabTechnicianLabel: string;
-    highlights: [
-      { title: string; detail: string },
-      { title: string; detail: string },
-      { title: string; detail: string }
-    ];
     clientForm: {
       title: string;
-      subtitle: string;
       facilityTypeLabel: string;
       facilityTypes: [string, string, string, string];
       engagementTypeLabel: string;
-      engagementTypes: [string, string, string];
+      engagementTypes: [string, string];
       locationLabel: string;
       locationPlaceholder: string;
       contactNameLabel: string;
@@ -588,13 +588,12 @@ export interface TranslationDictionary {
     };
     technicianForm: {
       title: string;
-      subtitle: string;
       fullNameLabel: string;
       fullNamePlaceholder: string;
       experienceLabel: string;
       experienceOptions: [string, string, string, string];
       specialtyLabel: string;
-      specialtyOptions: [string, string, string, string];
+      specialtyPlaceholder: string;
       phoneLabel: string;
       phonePlaceholder: string;
       areaLabel: string;

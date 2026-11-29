@@ -20,7 +20,7 @@ export default function MiddleStoryParallaxSection({
       data-testid="middle-story-parallax"
       className="relative overflow-hidden border-b border-white/[0.08] bg-[#0B0D10] py-16 lg:py-20"
     >
-      {/* Fixed background photo (zero blur) so only the story card & highlight box scroll over it */}
+      {/* Fixed plumbing background photo (zero blur) with balanced contrast overlay */}
       <div
         aria-hidden="true"
         data-testid="story-parallax-bg"
@@ -29,7 +29,7 @@ export default function MiddleStoryParallaxSection({
       <div
         aria-hidden="true"
         data-testid="story-parallax-overlay"
-        className="pointer-events-none absolute inset-0 bg-black/30"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D10]/70 via-[#0B0D10]/30 to-black/20"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
