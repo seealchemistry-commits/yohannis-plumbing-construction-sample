@@ -176,7 +176,7 @@ export const en: TranslationDictionary = {
       services: 'Services',
       process: 'Process',
       projects: 'Projects & Certificates',
-      maintenance: 'Maintenance',
+      maintenance: 'Maintenance & Staff',
       contact: 'Contact',
       quoteCta: 'Get a Free Quote',
       navAriaLabel: 'Primary Navigation',

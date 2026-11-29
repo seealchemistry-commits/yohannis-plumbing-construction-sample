@@ -94,32 +94,39 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
         {/* Desktop Single-Line Navigation */}
         <nav
           aria-label={navCopy.navAriaLabel}
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-[#A1A8B3]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#A1A8B3]"
         >
           {navLinks.map((link) => {
             const activeRoute = link.isRoute && pathname === link.href;
-            const linkClass = `whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#F8FAFC] hover:underline hover:decoration-[#F59E0B] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] ${
-              activeRoute
-                ? 'text-[#F59E0B] underline decoration-[#F59E0B] underline-offset-8'
-                : ''
-            }`;
 
-            return link.isRoute ? (
+            if (link.isRoute) {
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={true}
+                  scroll={false}
+                  data-testid="nav-maintenance-link"
+                  onClick={() => {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                  }}
+                  className={`inline-flex shrink-0 items-center rounded-md border px-3 py-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] ${
+                    activeRoute
+                      ? 'border-[#D4AF37] bg-[rgba(212,175,55,0.18)] text-[#F5D77F] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
+                      : 'border-[rgba(212,175,55,0.35)] bg-[rgba(212,175,55,0.08)] text-[#F5E6B3] hover:border-[#D4AF37] hover:bg-[rgba(212,175,55,0.16)] hover:text-[#F5D77F] hover:shadow-[0_0_14px_rgba(212,175,55,0.22)]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
+
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                prefetch={true}
-                scroll={false}
-                data-testid="nav-maintenance-link"
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                }}
-                className={linkClass.replace('transition-colors ', '')}
+                className="whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[#F8FAFC] hover:underline hover:decoration-[#D4AF37] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
               >
-                {link.label}
-              </Link>
-            ) : (
-              <Link key={link.href} href={link.href} className={linkClass}>
                 {link.label}
               </Link>
             );

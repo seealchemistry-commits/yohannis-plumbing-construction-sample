@@ -175,7 +175,7 @@ export const am: TranslationDictionary = {
       services: 'አገልግሎቶች',
       process: 'አሰራር (Process)',
       projects: 'ፕሮጀክቶች እና ሰርተፍኬቶች',
-      maintenance: 'ማይንተናንስ / ቋሚ ባለሙያ',
+      maintenance: 'ሜንተናንስ እና ባለሙያዎች',
       contact: 'ያግኙን',
       quoteCta: 'ነጻ ዋጋ ይጠይቁ',
       navAriaLabel: 'ዋና ማውጫ',

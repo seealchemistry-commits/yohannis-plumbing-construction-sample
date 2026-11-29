@@ -175,7 +175,7 @@ export const ti: TranslationDictionary = {
       services: 'ኣገልግሎታት',
       process: 'ኣሰራርሓ',
       projects: 'ፕሮጀክትታት',
-      maintenance: 'ማይንተናንስ / ቀዋሚ ክኢላ',
+      maintenance: 'ሜንተናንስን ክኢላታትን',
       contact: 'ርኸቡና',
       quoteCta: 'ነጻ ዋጋ',
       navAriaLabel: 'ቀንዲ መውጽኢ',

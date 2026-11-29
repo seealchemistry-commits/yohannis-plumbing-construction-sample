@@ -176,7 +176,7 @@ export const om: TranslationDictionary = {
       services: 'Tajaajila',
       process: 'Adeemsa',
       projects: 'Pirojektoota',
-      maintenance: 'Maintenance / Ogeessa',
+      maintenance: 'Maintenance & Ogeeyyii',
       contact: 'Quunnamtii',
       quoteCta: 'Tilmaama Bilisaa',
       navAriaLabel: 'Navigeeshinii Ijoo',
