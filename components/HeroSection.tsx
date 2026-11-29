@@ -48,11 +48,11 @@ export default function HeroSection({
       data-active-slide={activeSlide}
       className="relative overflow-hidden border-b border-white/[0.08] bg-[#0B0D10]"
     >
-      {/* Mobile Visual Header Frame: clean non-overlapping framing keeping engineer/technician face sharp */}
+      {/* Mobile Full-Bleed Plumbing Photography matching Desktop Hero */}
       <div
         aria-hidden="true"
         data-testid="hero-mobile-visual"
-        className="relative h-64 w-full overflow-hidden border-b border-white/[0.08] bg-[#0B0D10] md:hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none md:hidden"
       >
         {HERO_CAROUSEL_SLIDES.map((slide, idx) => {
           const isCurrent = activeSlide === idx;
@@ -64,16 +64,16 @@ export default function HeroSection({
               alt=""
               fill
               sizes="(max-width: 767px) 100vw, 1px"
-              priority={idx === 0}
+              priority
               referrerPolicy="no-referrer"
               className={`object-cover transition-opacity duration-1000 ease-out ${
-                isEngineerSlide ? 'object-[75%_15%]' : 'object-center'
+                isEngineerSlide ? 'object-[58%_center]' : 'object-[65%_center]'
               } ${isCurrent ? 'opacity-100' : 'opacity-0'}`}
             />
           );
         })}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D10]/85 via-[#0B0D10]/30 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B0D10] to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D10]/70 via-[#0B0D10]/40 to-[#0B0D10]/85" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D10]/70 via-[#0B0D10]/25 to-transparent" />
       </div>
 
       {/* Desktop / Tablet Fixed Auto-Sliding Plumbing Photography (zero blur) */}
@@ -104,7 +104,7 @@ export default function HeroSection({
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-7 pb-12 sm:px-6 md:pt-18 lg:px-10 lg:pt-24 lg:pb-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 md:pt-18 md:pb-12 lg:px-10 lg:pt-24 lg:pb-16">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.08em] text-[#D4AF37] uppercase">
             {heroCopy.eyebrow}
@@ -193,20 +193,20 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* 4-Column Trust Strip */}
+        {/* 4-Column Trust Strip (2x2 on mobile, 4-column on desktop) */}
         <div
           data-testid="hero-trust-strip"
-          className="mt-8 grid grid-cols-1 gap-3 border-t border-white/[0.1] pt-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-2 gap-2.5 border-t border-white/[0.12] pt-5 sm:gap-3 sm:pt-6 lg:grid-cols-4"
         >
           {heroCopy.trustStrip.map((label, idx) => {
             const Icon = TRUST_ICONS[idx] ?? ShieldCheck;
             return (
               <div
                 key={label}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#111214]/90 px-4 py-3.5"
+                className="flex items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#111214]/85 px-3 py-3 backdrop-blur-[2px] sm:gap-3 sm:px-4 sm:py-3.5"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/25 bg-[#F59E0B]/10">
-                  <Icon className="h-4.5 w-4.5 text-[#F59E0B]" aria-hidden="true" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/25 bg-[#F59E0B]/10 sm:h-9 sm:w-9">
+                  <Icon className="h-4 w-4 text-[#F59E0B] sm:h-4.5 sm:w-4.5" aria-hidden="true" />
                 </div>
                 <span className="text-xs font-semibold leading-snug text-[#F8FAFC] sm:text-sm">
                   {label}
