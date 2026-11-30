@@ -120,3 +120,55 @@ test('sendTelegramContactNotification handles Telegram HTTP failure without thro
 
   assert.deepEqual(result, { configured: true, delivered: false, httpStatus: 401 });
 });
+
+test('formatTelegramContactMessage formats /maintenance client inquiry with all 6 fields safely', () => {
+  const formatted = formatTelegramContactMessage({
+    referenceId: 'MSG-MNT-1',
+    fullName: 'ዳዊት በቀለ',
+    phone: '0912453752',
+    subject: 'Maintenance Request',
+    message: 'Summary fallback',
+    locale: 'am',
+    submittedAtIso: '2026-11-30T14:15:00.000Z',
+    inquiryType: 'maintenance_client',
+    maintenanceDetails: {
+      facilityType: 'ሆቴል / እንግዳ ማረፊያ',
+      engagementType: 'ቋሚ (Permanent)',
+      location: 'ቦሌ <መድኃኔዓለም>',
+      notes: '24/7 shift & boiler inspection.',
+    },
+  });
+
+  assert.match(formatted, /Dedicated Maintenance Request \(\/maintenance\)/);
+  assert.match(formatted, /MSG-MNT-1/);
+  assert.match(formatted, /ሆቴል \/ እንግዳ ማረፊያ/);
+  assert.match(formatted, /ቋሚ \(Permanent\)/);
+  assert.match(formatted, /ዳዊት በቀለ/);
+  assert.match(formatted, /0912453752/);
+  assert.match(formatted, /ቦሌ &lt;መድኃኔዓለም&gt;/);
+  assert.match(formatted, /24\/7 shift &amp; boiler inspection\./);
+});
+
+test('formatTelegramContactMessage formats /maintenance technician application fields safely', () => {
+  const formatted = formatTelegramContactMessage({
+    referenceId: 'MSG-TECH-2',
+    fullName: 'Abebe Tadesse',
+    phone: '+251912453752',
+    subject: 'Technician Application',
+    message: 'Summary fallback',
+    locale: 'en',
+    submittedAtIso: '2026-11-30T14:16:00.000Z',
+    inquiryType: 'maintenance_technician',
+    maintenanceDetails: {
+      experience: '3–5 Years',
+      specialty: 'Booster Pumps & Hot Water',
+      area: 'CMC',
+    },
+  });
+
+  assert.match(formatted, /Technician Application \(\/maintenance\)/);
+  assert.match(formatted, /Abebe Tadesse/);
+  assert.match(formatted, /3–5 Years/);
+  assert.match(formatted, /Booster Pumps &amp; Hot Water/);
+  assert.match(formatted, /CMC/);
+});

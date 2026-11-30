@@ -90,7 +90,7 @@ function AbayAppContent(_props: AbayAppProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] transition-colors duration-200">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#F5F2EB]">
       <SiteHeader onRequestQuote={handleRequestGeneralQuote} />
 
       <main>

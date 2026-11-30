@@ -7,7 +7,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/context';
 import LanguageSwitcher from './LanguageSwitcher';
-import ThemeToggle from './ThemeToggle';
 import tiratLogoMark from '../public/assets/tirat-logo-mark.png';
 
 interface SiteHeaderProps {
@@ -45,7 +44,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md transition-colors duration-200">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0A0B]/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-10">
         {/* Brand Logo & Wordmark */}
         {isHome ? (
@@ -65,9 +64,9 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               priority
               referrerPolicy="no-referrer"
               data-testid="navbar-logo-img"
-              className="logo-mark-blend h-7 w-auto shrink-0 object-contain sm:h-9 lg:h-10"
+              className="h-7 w-auto shrink-0 object-contain mix-blend-lighten sm:h-9 lg:h-10"
             />
-            <span className="truncate text-[13px] font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)] sm:text-base lg:text-lg whitespace-nowrap">
+            <span className="truncate text-[13px] font-bold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-[#F59E0B] sm:text-base lg:text-lg whitespace-nowrap">
               ጥራት ፕላምቢንግ
             </span>
           </a>
@@ -84,9 +83,9 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               priority
               referrerPolicy="no-referrer"
               data-testid="navbar-logo-img"
-              className="logo-mark-blend h-7 w-auto shrink-0 object-contain sm:h-9 lg:h-10"
+              className="h-7 w-auto shrink-0 object-contain mix-blend-lighten sm:h-9 lg:h-10"
             />
-            <span className="truncate text-[13px] font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)] sm:text-base lg:text-lg whitespace-nowrap">
+            <span className="truncate text-[13px] font-bold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-[#F59E0B] sm:text-base lg:text-lg whitespace-nowrap">
               ጥራት ፕላምቢንግ
             </span>
           </Link>
@@ -95,7 +94,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
         {/* Desktop Single-Line Navigation */}
         <nav
           aria-label={navCopy.navAriaLabel}
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[var(--text-muted)]"
+          className="hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#A1A8B3]"
         >
           {navLinks.map((link) => {
             const activeRoute = link.isRoute && pathname === link.href;
@@ -113,8 +112,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
                   }}
                   className={`inline-flex shrink-0 items-center rounded-md border px-3 py-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] ${
                     activeRoute
-                      ? 'border-[#D4AF37] bg-[rgba(212,175,55,0.18)] text-[var(--accent-gold)] shadow-[0_0_16px_rgba(212,175,55,0.22)]'
-                      : 'border-[rgba(212,175,55,0.4)] bg-[rgba(212,175,55,0.1)] text-[var(--accent-gold)] hover:border-[#D4AF37] hover:bg-[rgba(212,175,55,0.18)]'
+                      ? 'border-[#D4AF37] bg-[rgba(212,175,55,0.18)] text-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.22)]'
+                      : 'border-[rgba(212,175,55,0.4)] bg-[rgba(212,175,55,0.1)] text-[#D4AF37] hover:border-[#D4AF37] hover:bg-[rgba(212,175,55,0.18)]'
                   }`}
                 >
                   {link.label}
@@ -126,7 +125,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[var(--text-primary)] hover:underline hover:decoration-[#D4AF37] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                className="whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[#F8FAFC] hover:underline hover:decoration-[#D4AF37] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
               >
                 {link.label}
               </Link>
@@ -134,9 +133,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Right Controls: Theme Toggle + Language Switcher + Primary Quote CTA + Mobile Menu Toggle */}
+        {/* Right Controls: Language Switcher + Primary Quote CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-1.5 shrink-0 sm:gap-2.5">
-          <ThemeToggle />
           <LanguageSwitcher variant="desktop" />
           <LanguageSwitcher variant="mobile-bar" />
 
@@ -156,7 +154,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? navCopy.closeMenu : navCopy.openMenu}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-body)] lg:hidden hover:border-[#F59E0B]/60 hover:bg-[var(--bg-card-hover)]"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/[0.12] bg-[#111214] text-[#F5F2EB] lg:hidden hover:border-[#F59E0B]/60 hover:bg-[#16181D]"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -171,7 +169,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
       {mobileMenuOpen && (
         <nav
           aria-label={navCopy.mobileNavAriaLabel}
-          className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 lg:hidden"
+          className="border-t border-white/[0.08] bg-[#111214] px-4 py-3 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             <LanguageSwitcher variant="mobile-drawer" />
@@ -193,8 +191,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
                   }}
                   className={`flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium ${
                     activeRoute
-                      ? 'bg-[#F59E0B]/15 text-[var(--accent-amber)]'
-                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[#F59E0B]/15 text-[#F59E0B]'
+                      : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
                   }`}
                 >
                   {link.label}

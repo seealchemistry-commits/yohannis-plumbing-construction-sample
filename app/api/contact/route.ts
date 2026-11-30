@@ -1,9 +1,40 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isValidEthiopianPhone } from '@/lib/commerce/cart';
-import type { ContactInput } from '@/lib/commerce/types';
+import type {
+  ContactInput,
+  MaintenanceContactDetails,
+} from '@/lib/commerce/types';
 import { DEFAULT_LOCALE, getTranslations, isSupportedLocale } from '@/lib/i18n';
 import { createContactMessage } from '@/lib/store';
 import { sendTelegramContactNotification } from '@/lib/telegram/notify';
+
+function sanitizeString(value: unknown, maxLength: number): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  return trimmed.slice(0, maxLength);
+}
+
+function parseMaintenanceDetails(
+  raw: unknown
+): MaintenanceContactDetails | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return undefined;
+  }
+  const obj = raw as Record<string, unknown>;
+  const details: MaintenanceContactDetails = {
+    facilityType: sanitizeString(obj.facilityType, 160),
+    engagementType: sanitizeString(obj.engagementType, 160),
+    location: sanitizeString(obj.location, 200),
+    notes: sanitizeString(obj.notes, 2000),
+    experience: sanitizeString(obj.experience, 120),
+    specialty: sanitizeString(obj.specialty, 200),
+    area: sanitizeString(obj.area, 160),
+  };
+
+  const hasAnyField = Object.values(details).some((v) => v !== undefined);
+  return hasAnyField ? details : undefined;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -28,7 +59,16 @@ export async function POST(req: NextRequest) {
       typeof body.serviceType === 'string'
         ? body.serviceType.trim().slice(0, 160)
         : '';
-    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+    const rawSubject = typeof body.subject === 'string' ? body.subject.trim() : '';
+    const inquiryType =
+      body.inquiryType === 'maintenance_client' ||
+      body.inquiryType === 'maintenance_technician' ||
+      body.inquiryType === 'contact'
+        ? body.inquiryType
+        : 'contact';
+    const maintenanceDetails = parseMaintenanceDetails(body.maintenanceDetails);
+    const subject =
+      inquiryType !== 'contact' ? rawSubject.slice(0, 200) : rawSubject;
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     const fieldErrors: Partial<Record<keyof ContactInput, string>> = {};
@@ -61,6 +101,8 @@ export async function POST(req: NextRequest) {
       serviceType: serviceType || undefined,
       subject,
       message,
+      inquiryType,
+      maintenanceDetails,
     });
 
     const telegramResult = await sendTelegramContactNotification({
@@ -72,6 +114,8 @@ export async function POST(req: NextRequest) {
       message: record.message,
       locale,
       submittedAtIso: record.createdAt,
+      inquiryType: record.inquiryType,
+      maintenanceDetails: record.maintenanceDetails,
     });
 
     if (telegramResult.configured && !telegramResult.delivered) {

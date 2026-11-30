@@ -109,18 +109,38 @@ function MaintenancePageContent() {
         body: JSON.stringify({
           fullName: contactName.trim(),
           phone: clientPhone.trim(),
-          serviceType: `${copy.clientForm.title} — ${currentClientInput.facilityType}`,
-          subject: `Maintenance Request: ${currentClientInput.facilityType} (${currentClientInput.location.trim()})`,
-          message: summary,
+          serviceType: `${currentClientInput.facilityType} · ${currentClientInput.engagementType}`.slice(
+            0,
+            160
+          ),
+          subject: `Maintenance Request: ${currentClientInput.facilityType} (${currentClientInput.location.trim()})`.slice(
+            0,
+            200
+          ),
+          message: summary.slice(0, 3000),
+          inquiryType: 'maintenance_client',
+          maintenanceDetails: {
+            facilityType: currentClientInput.facilityType,
+            engagementType: currentClientInput.engagementType,
+            location: currentClientInput.location.trim(),
+            notes: currentClientInput.notes.trim(),
+          },
           locale,
         }),
       });
       const data = (await res.json()) as {
         contact?: { id: string };
         error?: string;
+        fieldErrors?: Record<string, string>;
       };
 
       if (!res.ok || !data.contact) {
+        if (data.fieldErrors) {
+          setClientErrors({
+            contactName: data.fieldErrors.fullName,
+            phone: data.fieldErrors.phone,
+          });
+        }
         setClientSubmitError(data.error ?? t.contact.genericError);
         return;
       }
@@ -160,17 +180,33 @@ function MaintenancePageContent() {
           fullName: techName.trim(),
           phone: techPhone.trim(),
           serviceType: copy.technicianForm.title,
-          subject: `Technician Staffing Application: ${currentTechInput.specialty}`,
-          message: summary,
+          subject: `Technician Staffing Application: ${currentTechInput.specialty.trim()}`.slice(
+            0,
+            200
+          ),
+          message: summary.slice(0, 3000),
+          inquiryType: 'maintenance_technician',
+          maintenanceDetails: {
+            experience: currentTechInput.experience,
+            specialty: currentTechInput.specialty.trim(),
+            area: currentTechInput.area.trim(),
+          },
           locale,
         }),
       });
       const data = (await res.json()) as {
         contact?: { id: string };
         error?: string;
+        fieldErrors?: Record<string, string>;
       };
 
       if (!res.ok || !data.contact) {
+        if (data.fieldErrors) {
+          setTechErrors({
+            fullName: data.fieldErrors.fullName,
+            phone: data.fieldErrors.phone,
+          });
+        }
         setTechSubmitError(data.error ?? t.contact.genericError);
         return;
       }

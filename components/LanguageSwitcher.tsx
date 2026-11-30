@@ -7,7 +7,6 @@ import { useLanguage } from '@/lib/i18n/context';
 import {
   getAmharicEnglishToggleAriaLabel,
   getAmharicEnglishToggleLabel,
-  PRIMARY_TOGGLE_LOCALES,
 } from '@/lib/i18n/switcher';
 
 export type LanguageSwitcherVariant = 'desktop' | 'mobile-bar' | 'mobile-drawer';
@@ -16,10 +15,6 @@ interface LanguageSwitcherProps {
   variant: LanguageSwitcherVariant;
   onSelectLocale?: () => void;
 }
-
-const TOGGLE_OPTIONS = LOCALE_OPTIONS.filter((opt) =>
-  (PRIMARY_TOGGLE_LOCALES as readonly string[]).includes(opt.code)
-);
 
 export default function LanguageSwitcher({
   variant,
@@ -46,25 +41,29 @@ export default function LanguageSwitcher({
         role="group"
         aria-label={languageLabel}
         data-testid="language-switcher-mobile"
-        className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-0.5 md:hidden"
+        className="inline-flex items-center rounded-xl border border-white/[0.12] bg-[#111214] p-0.5 md:hidden"
       >
-        <button
-          type="button"
-          data-testid="mobile-lang-toggle-am-en"
-          aria-label={toggleAriaLabel}
-          title={toggleAriaLabel}
-          onClick={handleToggle}
-          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-[var(--text-body)] transition-colors hover:bg-[var(--bg-card-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-        >
-          <Languages className="h-3 w-3 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
-          <span className="text-[var(--accent-amber)]">
-            {locale === 'am' ? 'አማ' : 'EN'}
-          </span>
-          <span className="text-[var(--text-muted)]" aria-hidden="true">
-            /
-          </span>
-          <span className="text-[var(--text-muted)]">{toggleTargetShort}</span>
-        </button>
+        {LOCALE_OPTIONS.map((opt) => {
+          const active = locale === opt.code;
+          return (
+            <button
+              key={opt.code}
+              type="button"
+              data-testid={`mobile-lang-btn-${opt.code}`}
+              title={opt.nativeName}
+              aria-label={opt.nativeName}
+              aria-pressed={active}
+              onClick={() => handleSelect(opt.code)}
+              className={`min-h-[30px] rounded-lg px-1.5 py-1 text-[10px] font-bold tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] ${
+                active
+                  ? 'bg-[#F59E0B] text-[#0A0A0B]'
+                  : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
+              }`}
+            >
+              {opt.shortLabel}
+            </button>
+          );
+        })}
       </div>
     );
   }
@@ -73,20 +72,20 @@ export default function LanguageSwitcher({
     return (
       <div
         data-testid="language-switcher-drawer"
-        className="mb-2 space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-1.5 md:hidden"
+        className="mb-2 space-y-1.5 rounded-xl border border-white/[0.08] bg-[#0A0A0B] p-1.5 md:hidden"
       >
         <button
           type="button"
           data-testid="drawer-lang-toggle-am-en"
           aria-label={toggleAriaLabel}
           onClick={handleToggle}
-          className="flex min-h-[36px] w-full items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-body)] transition-colors hover:border-[#F59E0B]/50 hover:bg-[var(--bg-card-hover)]"
+          className="flex min-h-[36px] w-full items-center justify-between rounded-lg border border-white/[0.08] bg-[#111214] px-3 py-1.5 text-xs font-semibold text-[#F5F2EB] transition-colors hover:border-[#F59E0B]/50 hover:bg-[#16181D]"
         >
           <span className="inline-flex items-center gap-2">
-            <Languages className="h-3.5 w-3.5 text-[var(--accent-amber)]" aria-hidden="true" />
-            <span>{locale === 'am' ? 'አማርኛ → English' : 'English → አማርኛ'}</span>
+            <Languages className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+            <span>{locale === 'am' ? 'አማርኛ → English' : 'English ↔ አማርኛ'}</span>
           </span>
-          <span className="rounded-md bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-bold text-[var(--accent-amber)]">
+          <span className="rounded-md bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-bold text-[#F59E0B]">
             {toggleTargetShort}
           </span>
         </button>
@@ -96,19 +95,20 @@ export default function LanguageSwitcher({
           aria-label={languageLabel}
           className="grid grid-cols-2 gap-1.5"
         >
-          {TOGGLE_OPTIONS.map((opt) => {
+          {LOCALE_OPTIONS.map((opt) => {
             const active = locale === opt.code;
             return (
               <button
                 key={opt.code}
                 type="button"
+                data-testid={`drawer-lang-btn-${opt.code}`}
                 aria-label={opt.nativeName}
                 aria-pressed={active}
                 onClick={() => handleSelect(opt.code)}
                 className={`min-h-[36px] rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
                   active
                     ? 'bg-[#F59E0B] text-[#0A0A0B]'
-                    : 'text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]'
+                    : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
                 }`}
               >
                 {opt.nativeName}
@@ -125,7 +125,7 @@ export default function LanguageSwitcher({
       role="group"
       aria-label={languageLabel}
       data-testid="language-switcher"
-      className="hidden md:inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1"
+      className="hidden md:inline-flex items-center rounded-xl border border-white/[0.08] bg-[#111214] p-1"
     >
       <button
         type="button"
@@ -133,14 +133,14 @@ export default function LanguageSwitcher({
         title={toggleAriaLabel}
         aria-label={toggleAriaLabel}
         onClick={handleToggle}
-        className="inline-flex min-h-[32px] items-center justify-center rounded-lg px-2 py-1 text-[var(--accent-amber)] transition-colors hover:bg-[var(--bg-card-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] shrink-0"
+        className="inline-flex min-h-[32px] items-center justify-center rounded-lg px-1.5 xl:px-2 py-1 text-[#F59E0B] transition-colors hover:bg-[#16181D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] shrink-0"
       >
         <Languages className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
 
-      <span className="mx-1 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
+      <span className="mx-1 h-4 w-px bg-white/[0.08]" aria-hidden="true" />
 
-      {TOGGLE_OPTIONS.map((opt) => {
+      {LOCALE_OPTIONS.map((opt) => {
         const active = locale === opt.code;
         return (
           <button
@@ -151,10 +151,10 @@ export default function LanguageSwitcher({
             aria-label={opt.nativeName}
             aria-pressed={active}
             onClick={() => handleSelect(opt.code)}
-            className={`relative min-h-[32px] rounded-lg px-3 py-1 text-[11px] font-bold tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] ${
+            className={`relative min-h-[32px] rounded-lg px-2 xl:px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] ${
               active
                 ? 'text-[#0A0A0B]'
-                : 'text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]'
+                : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
             }`}
           >
             {active && (

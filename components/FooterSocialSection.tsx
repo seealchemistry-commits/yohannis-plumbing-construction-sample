@@ -34,10 +34,10 @@ export default function FooterSocialSection() {
 
   return (
     <div data-testid="footer-social-section">
-      <p className="text-xs font-bold tracking-wide text-[var(--text-primary)] uppercase">
+      <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
         {footerCopy.socialHeading}
       </p>
-      <p className="mt-2.5 text-xs leading-[1.65] text-[var(--text-muted)]">
+      <p className="mt-2.5 text-xs leading-[1.65] text-[#A1A8B3]">
         {footerCopy.socialSubcopy}
       </p>
 
@@ -52,26 +52,26 @@ export default function FooterSocialSection() {
                 rel="noopener noreferrer"
                 data-testid={`footer-social-${channel.id}`}
                 aria-label={`${channel.label} — ${channel.handle}`}
-                className="group flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37]/45 hover:bg-[var(--bg-card-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                className="group flex items-center justify-between gap-2.5 rounded-xl border border-white/[0.08] bg-[#111214] px-3 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37]/45 hover:bg-[#16181D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors group-hover:border-[#D4AF37]/35 group-hover:text-[var(--accent-gold)]"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#0B0D10] text-[#A1A8B3] transition-colors group-hover:border-[#D4AF37]/35 group-hover:text-[#D4AF37]"
                     aria-hidden="true"
                   >
                     <ChannelIcon className="h-3 w-3" strokeWidth={1.75} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)]">
+                    <span className="block text-xs font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#F59E0B]">
                       {channel.label}
                     </span>
-                    <span className="block truncate font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="block truncate font-mono text-[11px] text-[#A1A8B3]">
                       {channel.handle}
                     </span>
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="h-3 w-3 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-gold)]"
+                  className="h-3 w-3 shrink-0 text-[#A1A8B3] transition-colors group-hover:text-[#D4AF37]"
                   aria-hidden="true"
                 />
               </a>

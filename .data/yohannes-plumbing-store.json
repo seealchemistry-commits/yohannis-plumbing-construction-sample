@@ -96,6 +96,47 @@
     {
       "fullName": "Dawit Bekele",
       "phone": "0912453752",
+      "serviceType": "Hotel / Hospitality · Permanent",
+      "subject": "Maintenance Request: Hotel / Hospitality (Bole Medhanialem)",
+      "message": "[Dedicated Maintenance Request]\nFacility: Hotel / Hospitality\nService Model: Permanent\nLocation: Bole Medhanialem\nContact: Dawit Bekele (0912453752)\nNotes: 24/7 hotel shift plumbing & pump check",
+      "inquiryType": "maintenance_client",
+      "maintenanceDetails": {
+        "facilityType": "Hotel / Hospitality",
+        "engagementType": "Permanent",
+        "location": "Bole Medhanialem",
+        "notes": "24/7 hotel shift plumbing & pump check"
+      },
+      "id": "MSG-8851373",
+      "createdAt": "2026-11-30T22:15:42.373Z"
+    },
+    {
+      "fullName": "Dawit Bekele",
+      "phone": "0912453752",
+      "serviceType": "Hotel / Hospitality · Permanent",
+      "subject": "Maintenance Request: Hotel / Hospitality (Bole Medhanialem)",
+      "message": "[Dedicated Maintenance Request]\nFacility: Hotel / Hospitality\nService Model: Permanent\nLocation: Bole Medhanialem\nContact: Dawit Bekele (0912453752)\nNotes: 24/7 hotel shift plumbing & pump check",
+      "inquiryType": "maintenance_client",
+      "maintenanceDetails": {
+        "facilityType": "Hotel / Hospitality",
+        "engagementType": "Permanent",
+        "location": "Bole Medhanialem",
+        "notes": "24/7 hotel shift plumbing & pump check"
+      },
+      "id": "MSG-3736960",
+      "createdAt": "2026-11-30T22:14:52.960Z"
+    },
+    {
+      "fullName": "Yohannes Tesfaye",
+      "phone": "0912453752",
+      "serviceType": "Complete Plumbing Work — From Installation to Handover",
+      "subject": "Real estate riser quote",
+      "message": "Requesting full PP-R installation and pressure testing quote.",
+      "id": "MSG-9858155",
+      "createdAt": "2026-11-30T22:00:24.156Z"
+    },
+    {
+      "fullName": "Dawit Bekele",
+      "phone": "0912453752",
       "serviceType": "Complete Plumbing Work — From Installation to Handover",
       "subject": "Booster pump installation",
       "message": "Need quote for duplex booster pump and PP-R riser setup.",

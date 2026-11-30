@@ -96,12 +96,24 @@ export interface BookingRecord extends BookingInput {
   createdAt: string;
 }
 
+export interface MaintenanceContactDetails {
+  facilityType?: string;
+  engagementType?: string;
+  location?: string;
+  notes?: string;
+  experience?: string;
+  specialty?: string;
+  area?: string;
+}
+
 export interface ContactInput {
   fullName: string;
   phone: string;
   serviceType?: string;
   subject: string;
   message: string;
+  inquiryType?: 'contact' | 'maintenance_client' | 'maintenance_technician';
+  maintenanceDetails?: MaintenanceContactDetails;
 }
 
 export interface ContactRecord extends ContactInput {
