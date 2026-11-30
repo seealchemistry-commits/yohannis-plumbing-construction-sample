@@ -1,24 +1,35 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Mail,
   MapPin,
   Phone,
   Send,
+  Siren,
+  Wrench,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { isValidEthiopianPhone } from '@/lib/commerce/cart';
+import {
+  getContactFieldVisualState,
+  type FieldValidationStatus,
+} from '@/lib/commerce/contact-validation';
 import type { ContactInput } from '@/lib/commerce/types';
 import { COMPANY_INFO } from '@/lib/data/catalog';
 import { useLanguage } from '@/lib/i18n/context';
 import tiratLogoMark from '../public/assets/tirat-logo-mark.png';
-import OfficeGoogleMap from './OfficeGoogleMap';
+import AnimatedSuccessCheck from './AnimatedSuccessCheck';
+import FooterSocialSection from './FooterSocialSection';
 import ScrollReveal from './ScrollReveal';
 
 export interface QuotePreset {
@@ -29,7 +40,6 @@ export interface QuotePreset {
 }
 
 interface EmergencyAndContactSectionProps {
-  mapsApiKey: string;
   quotePreset: QuotePreset | null;
   onEmergencyDispatch: () => void;
   onRequestQuoteFocus: () => void;
@@ -59,16 +69,62 @@ function QuoteFormInner({
   const { locale, t } = useLanguage();
   const formCopy = t.contractor.quoteForm;
   const serviceOptions = [
-    t.contractor.services.unifiedTitle,
-    formCopy.emergencySubjectDefault,
-    formCopy.realEstateInquiryOption,
+    {
+      index: 0 as const,
+      label: t.contractor.services.unifiedTitle,
+      Icon: Wrench,
+      iconBadgeClass:
+        'border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#F59E0B]',
+    },
+    {
+      index: 1 as const,
+      label: formCopy.emergencySubjectDefault,
+      Icon: Siren,
+      iconBadgeClass:
+        'border-rose-400/30 bg-rose-500/15 text-rose-400',
+    },
   ];
 
-  const [selectedService, setSelectedService] = useState(
-    initialService || serviceOptions[0]
+  const [selectedServiceIndex, setSelectedServiceIndex] = useState<0 | 1>(
+    initialService === formCopy.emergencySubjectDefault ? 1 : 0
   );
+  const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
+  const serviceDropdownRef = useRef<HTMLDivElement>(null);
+  const selectedOption = serviceOptions[selectedServiceIndex] ?? serviceOptions[0];
+  const selectedService = selectedOption.label;
+  const SelectedOptionIcon = selectedOption.Icon;
+
+  useEffect(() => {
+    if (!serviceMenuOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        serviceDropdownRef.current &&
+        !serviceDropdownRef.current.contains(event.target as Node)
+      ) {
+        setServiceMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setServiceMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [serviceMenuOpen]);
+
   const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState(initialMessage);
+  const [touchedFields, setTouchedFields] = useState<
+    Partial<Record<keyof ContactInput, boolean>>
+  >({});
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<keyof ContactInput, string>>
   >({});
@@ -76,10 +132,60 @@ function QuoteFormInner({
   const [submitting, setSubmitting] = useState(false);
   const [sentRefId, setSentRefId] = useState<string | null>(null);
 
-  const handleServiceSelectChange = (nextService: string) => {
-    setSelectedService(nextService);
+  const markFieldTouched = (field: keyof ContactInput) => {
+    setTouchedFields((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  };
+
+  const clearServerFieldError = (field: keyof ContactInput) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const fullNameVisual = getContactFieldVisualState(
+    'fullName',
+    fullName,
+    t.validation,
+    { touched: touchedFields.fullName, serverError: fieldErrors.fullName }
+  );
+  const phoneVisual = getContactFieldVisualState('phone', phone, t.validation, {
+    touched: touchedFields.phone,
+    serverError: fieldErrors.phone,
+  });
+  const subjectVisual = getContactFieldVisualState(
+    'subject',
+    subject,
+    t.validation,
+    { touched: touchedFields.subject, serverError: fieldErrors.subject }
+  );
+  const messageVisual = getContactFieldVisualState(
+    'message',
+    message,
+    t.validation,
+    { touched: touchedFields.message, serverError: fieldErrors.message }
+  );
+
+  const getInputBorderClass = (status: FieldValidationStatus): string => {
+    switch (status) {
+      case 'valid':
+        return 'border-emerald-500/60 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/25';
+      case 'invalid':
+        return 'border-red-500/75 focus:border-red-400 focus:ring-1 focus:ring-red-400/25';
+      default:
+        return 'border-white/[0.12] focus:border-[#F59E0B]';
+    }
+  };
+
+  const handleServiceSelectChange = (nextIndex: 0 | 1) => {
+    const nextOption = serviceOptions[nextIndex];
+    setSelectedServiceIndex(nextIndex);
+    setServiceMenuOpen(false);
     if (!subject.trim()) {
-      setSubject(`${formCopy.quoteSubjectPrefix}: ${nextService}`);
+      setSubject(`${formCopy.quoteSubjectPrefix}: ${nextOption.label}`);
+      clearServerFieldError('subject');
     }
   };
 
@@ -106,6 +212,12 @@ function QuoteFormInner({
     }
 
     if (Object.keys(errs).length > 0) {
+      setTouchedFields({
+        fullName: true,
+        phone: true,
+        subject: true,
+        message: true,
+      });
       setFieldErrors(errs);
       return;
     }
@@ -120,8 +232,9 @@ function QuoteFormInner({
         body: JSON.stringify({
           fullName,
           phone,
+          serviceType: selectedService,
           subject: effectiveSubject,
-          message: `[${selectedService}] ${message.trim()}`,
+          message: message.trim(),
           locale,
         }),
       });
@@ -138,6 +251,8 @@ function QuoteFormInner({
       }
 
       setSentRefId(data.contact.id);
+      setTouchedFields({});
+      setFieldErrors({});
       onResetSharedFields();
       setSubject('');
       setMessage('');
@@ -164,20 +279,31 @@ function QuoteFormInner({
       )}
 
       {sentRefId && (
-        <div
+        <motion.div
+          role="status"
           data-testid="quote-success-banner"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3 text-xs text-[#F5F2EB]"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0A0A0B] px-4 py-3.5 shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
         >
-          <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+          <div
             aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
           />
-          <span>
-            {t.contact.successMessagePrefix} (
-            <strong className="font-mono text-[#F59E0B]">{sentRefId}</strong>)
-            {t.contact.successMessageSuffix}
-          </span>
-        </div>
+          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#F5F2EB]">
+            <AnimatedSuccessCheck variant="gold" />
+            <div>
+              <span>
+                {t.contact.successMessagePrefix}{' '}
+                <strong className="font-mono font-bold text-[#F5D77F]">
+                  {sentRefId}
+                </strong>
+                {t.contact.successMessageSuffix}
+              </span>
+            </div>
+          </div>
+        </motion.div>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -188,16 +314,45 @@ function QuoteFormInner({
           >
             {t.contact.fullNameLabel}
           </label>
-          <input
-            id="contact-name"
-            type="text"
-            value={fullName}
-            onChange={(e) => onChangeFullName(e.target.value)}
-            placeholder={t.contact.fullNamePlaceholder}
-            className="mt-2 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0A0A0B] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 focus:border-[#F59E0B] focus:outline-none"
-          />
-          {fieldErrors.fullName && (
-            <p className="mt-1 text-xs text-red-400">{fieldErrors.fullName}</p>
+          <div className="relative mt-2">
+            <input
+              id="contact-name"
+              type="text"
+              value={fullName}
+              aria-invalid={fullNameVisual.status === 'invalid'}
+              aria-describedby={
+                fullNameVisual.error ? 'contact-name-error' : undefined
+              }
+              onChange={(e) => {
+                onChangeFullName(e.target.value);
+                clearServerFieldError('fullName');
+                if (e.target.value.length > 0) markFieldTouched('fullName');
+              }}
+              onBlur={() => markFieldTouched('fullName')}
+              placeholder={t.contact.fullNamePlaceholder}
+              className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+                fullNameVisual.status
+              )}`}
+            />
+            {fullNameVisual.status === 'valid' && (
+              <CheckCircle2
+                data-testid="contact-name-valid-icon"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                aria-hidden="true"
+              />
+            )}
+            {fullNameVisual.status === 'invalid' && (
+              <AlertCircle
+                data-testid="contact-name-error-icon"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                aria-hidden="true"
+              />
+            )}
+          </div>
+          {fullNameVisual.error && (
+            <p id="contact-name-error" className="mt-1 text-xs text-red-400">
+              {fullNameVisual.error}
+            </p>
           )}
         </div>
 
@@ -208,39 +363,147 @@ function QuoteFormInner({
           >
             {t.contact.phoneInputLabel}
           </label>
-          <input
-            id="contact-phone"
-            type="tel"
-            value={phone}
-            onChange={(e) => onChangePhone(e.target.value)}
-            placeholder={t.contact.phoneInputPlaceholder}
-            className="mt-2 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0A0A0B] px-3.5 py-2 font-mono text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 focus:border-[#F59E0B] focus:outline-none"
-          />
-          {fieldErrors.phone && (
-            <p className="mt-1 text-xs text-red-400">{fieldErrors.phone}</p>
+          <div className="relative mt-2">
+            <input
+              id="contact-phone"
+              type="tel"
+              value={phone}
+              aria-invalid={phoneVisual.status === 'invalid'}
+              aria-describedby={
+                phoneVisual.error ? 'contact-phone-error' : undefined
+              }
+              onChange={(e) => {
+                onChangePhone(e.target.value);
+                clearServerFieldError('phone');
+                if (e.target.value.length > 0) markFieldTouched('phone');
+              }}
+              onBlur={() => markFieldTouched('phone')}
+              placeholder={t.contact.phoneInputPlaceholder}
+              className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+                phoneVisual.status
+              )}`}
+            />
+            {phoneVisual.status === 'valid' && (
+              <CheckCircle2
+                data-testid="contact-phone-valid-icon"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                aria-hidden="true"
+              />
+            )}
+            {phoneVisual.status === 'invalid' && (
+              <AlertCircle
+                data-testid="contact-phone-error-icon"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                aria-hidden="true"
+              />
+            )}
+          </div>
+          {phoneVisual.error && (
+            <p id="contact-phone-error" className="mt-1 text-xs text-red-400">
+              {phoneVisual.error}
+            </p>
           )}
         </div>
       </div>
 
-      <div>
+      <div ref={serviceDropdownRef} className="relative z-20">
         <label
+          id="quote-service-label"
           htmlFor="quote-service-select"
           className="block text-xs font-semibold text-[#F5F2EB]"
         >
           {formCopy.serviceFieldLabel}
         </label>
-        <select
+        <button
           id="quote-service-select"
-          value={selectedService}
-          onChange={(e) => handleServiceSelectChange(e.target.value)}
-          className="mt-2 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0A0A0B] px-3.5 py-2 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={serviceMenuOpen}
+          aria-controls="quote-service-listbox"
+          aria-labelledby="quote-service-label quote-service-select"
+          onClick={() => setServiceMenuOpen((prev) => !prev)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              setServiceMenuOpen(true);
+            }
+          }}
+          className={`mt-2 flex min-h-[46px] w-full items-center justify-between gap-3 rounded-xl border bg-[#0A0A0B] px-3 py-2 text-left text-sm text-[#F8FAFC] transition-colors focus:outline-none ${
+            serviceMenuOpen
+              ? 'border-[#F59E0B] ring-1 ring-[#F59E0B]/30'
+              : 'border-white/[0.12] hover:border-white/[0.24] focus:border-[#F59E0B]'
+          }`}
         >
-          {serviceOptions.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${selectedOption.iconBadgeClass}`}
+              aria-hidden="true"
+            >
+              <SelectedOptionIcon className="h-3.5 w-3.5" />
+            </span>
+            <span className="truncate font-medium">{selectedOption.label}</span>
+          </span>
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-[#A1A8B3] transition-transform duration-200 ${
+              serviceMenuOpen ? 'rotate-180 text-[#F59E0B]' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+
+        <AnimatePresence>
+          {serviceMenuOpen && (
+            <motion.ul
+              id="quote-service-listbox"
+              role="listbox"
+              aria-labelledby="quote-service-label"
+              initial={{ opacity: 0, y: -4, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.99 }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
+              className="absolute right-0 left-0 z-30 mt-2 space-y-1 rounded-xl border border-[#D4AF37]/30 bg-[#0F1115] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
+            >
+              {serviceOptions.map((opt) => {
+                const OptionIcon = opt.Icon;
+                const isSelected = selectedServiceIndex === opt.index;
+                return (
+                  <li key={opt.index} role="none">
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => handleServiceSelectChange(opt.index)}
+                      className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-left text-sm transition-colors duration-200 ease-out focus-visible:outline-none ${
+                        isSelected
+                          ? 'bg-[#F59E0B]/12 text-[#F8FAFC] hover:bg-[#F59E0B]/20 focus-visible:bg-[#F59E0B]/20'
+                          : 'text-[#CBD5E1] hover:bg-[#1C1F26] hover:text-[#F8FAFC] focus-visible:bg-[#1C1F26] focus-visible:text-[#F8FAFC]'
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${opt.iconBadgeClass}`}
+                          aria-hidden="true"
+                        >
+                          <OptionIcon className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="leading-snug font-medium">
+                          {opt.label}
+                        </span>
+                      </span>
+                      {isSelected && (
+                        <Check
+                          className="h-4 w-4 shrink-0 text-[#F59E0B]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
+        </AnimatePresence>
       </div>
 
       <div>
@@ -250,16 +513,45 @@ function QuoteFormInner({
         >
           {t.contact.subjectLabel}
         </label>
-        <input
-          id="contact-subject"
-          type="text"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          placeholder={t.contact.subjectPlaceholder}
-          className="mt-2 min-h-[44px] w-full rounded-xl border border-white/[0.12] bg-[#0A0A0B] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 focus:border-[#F59E0B] focus:outline-none"
-        />
-        {fieldErrors.subject && (
-          <p className="mt-1 text-xs text-red-400">{fieldErrors.subject}</p>
+        <div className="relative mt-2">
+          <input
+            id="contact-subject"
+            type="text"
+            value={subject}
+            aria-invalid={subjectVisual.status === 'invalid'}
+            aria-describedby={
+              subjectVisual.error ? 'contact-subject-error' : undefined
+            }
+            onChange={(e) => {
+              setSubject(e.target.value);
+              clearServerFieldError('subject');
+              if (e.target.value.length > 0) markFieldTouched('subject');
+            }}
+            onBlur={() => markFieldTouched('subject')}
+            placeholder={t.contact.subjectPlaceholder}
+            className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+              subjectVisual.status
+            )}`}
+          />
+          {subjectVisual.status === 'valid' && (
+            <CheckCircle2
+              data-testid="contact-subject-valid-icon"
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+              aria-hidden="true"
+            />
+          )}
+          {subjectVisual.status === 'invalid' && (
+            <AlertCircle
+              data-testid="contact-subject-error-icon"
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        {subjectVisual.error && (
+          <p id="contact-subject-error" className="mt-1 text-xs text-red-400">
+            {subjectVisual.error}
+          </p>
         )}
       </div>
 
@@ -270,16 +562,45 @@ function QuoteFormInner({
         >
           {t.contact.messageLabel}
         </label>
-        <textarea
-          id="contact-message"
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder={t.contact.messagePlaceholder}
-          className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#0A0A0B] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 focus:border-[#F59E0B] focus:outline-none"
-        />
-        {fieldErrors.message && (
-          <p className="mt-1 text-xs text-red-400">{fieldErrors.message}</p>
+        <div className="relative mt-2">
+          <textarea
+            id="contact-message"
+            rows={4}
+            value={message}
+            aria-invalid={messageVisual.status === 'invalid'}
+            aria-describedby={
+              messageVisual.error ? 'contact-message-error' : undefined
+            }
+            onChange={(e) => {
+              setMessage(e.target.value);
+              clearServerFieldError('message');
+              if (e.target.value.length > 0) markFieldTouched('message');
+            }}
+            onBlur={() => markFieldTouched('message')}
+            placeholder={t.contact.messagePlaceholder}
+            className={`w-full rounded-xl border bg-[#0A0A0B] py-2.5 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+              messageVisual.status
+            )}`}
+          />
+          {messageVisual.status === 'valid' && (
+            <CheckCircle2
+              data-testid="contact-message-valid-icon"
+              className="pointer-events-none absolute top-3.5 right-3 h-4 w-4 text-emerald-400"
+              aria-hidden="true"
+            />
+          )}
+          {messageVisual.status === 'invalid' && (
+            <AlertCircle
+              data-testid="contact-message-error-icon"
+              className="pointer-events-none absolute top-3.5 right-3 h-4 w-4 text-red-400"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        {messageVisual.error && (
+          <p id="contact-message-error" className="mt-1 text-xs text-red-400">
+            {messageVisual.error}
+          </p>
         )}
       </div>
 
@@ -297,7 +618,6 @@ function QuoteFormInner({
 }
 
 export default function EmergencyAndContactSection({
-  mapsApiKey,
   quotePreset,
   onEmergencyDispatch,
   onRequestQuoteFocus,
@@ -445,32 +765,6 @@ export default function EmergencyAndContactSection({
                   </div>
                 </div>
               </dl>
-
-              {/* Office Location Map Card */}
-              <div
-                data-testid="office-map-card"
-                className="mt-7 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111214]"
-              >
-                <OfficeGoogleMap apiKey={mapsApiKey} />
-
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-                  <span className="text-xs text-[#A1A8B3]">
-                    {t.brand.mapNearby}
-                  </span>
-                  <a
-                    href={COMPANY_INFO.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#16181D] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#D4AF37] hover:text-[#0B0D10] whitespace-nowrap shrink-0"
-                  >
-                    <span>{t.contact.openGoogleMapsBtn}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 text-[#D4AF37] transition-colors group-hover:text-[#0B0D10]"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </div>
-              </div>
             </ScrollReveal>
 
             <ScrollReveal
@@ -517,7 +811,7 @@ export default function EmergencyAndContactSection({
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
+            <ScrollReveal className="max-w-2xl">
               <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#D4AF37] uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 <span>{emergencyCopy.eyebrow}</span>
@@ -528,7 +822,7 @@ export default function EmergencyAndContactSection({
               <p className="mt-3 text-sm leading-[1.75] text-[#F1F5F9] drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] sm:text-base">
                 {emergencyCopy.subcopy}
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="flex flex-wrap items-center gap-3.5 shrink-0">
               <a
@@ -557,7 +851,7 @@ export default function EmergencyAndContactSection({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             {/* Brand Summary */}
-            <div className="md:col-span-5">
+            <div className="md:col-span-4">
               <div className="flex items-center gap-2.5">
                 <Image
                   src={tiratLogoMark}
@@ -575,7 +869,7 @@ export default function EmergencyAndContactSection({
             </div>
 
             {/* Contact & Hours */}
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
                 {footerCopy.contactHeading}
               </p>
@@ -600,7 +894,7 @@ export default function EmergencyAndContactSection({
             </div>
 
             {/* Navigation Links */}
-            <div className="md:col-span-3">
+            <div className="md:col-span-2">
               <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
                 {footerCopy.navigationHeading}
               </p>
@@ -638,6 +932,11 @@ export default function EmergencyAndContactSection({
                   </a>
                 </li>
               </ul>
+            </div>
+
+            {/* Social Media Channels */}
+            <div className="md:col-span-3">
+              <FooterSocialSection />
             </div>
           </div>
 

@@ -94,6 +94,31 @@
   ],
   "contacts": [
     {
+      "fullName": "Dawit Bekele",
+      "phone": "0912453752",
+      "serviceType": "Complete Plumbing Work — From Installation to Handover",
+      "subject": "Booster pump installation",
+      "message": "Need quote for duplex booster pump and PP-R riser setup.",
+      "id": "MSG-5815115",
+      "createdAt": "2026-11-30T21:26:55.115Z"
+    },
+    {
+      "fullName": "Sara Tesfaye",
+      "phone": "0911998877",
+      "subject": "Maintenance Request: ሆቴል / እንግዳ ማረፊያ (Bole Atlas)",
+      "message": "[Dedicated Maintenance Request]\nFacility: ሆቴል / እንግዳ ማረፊያ\nService Model: ቋሚ (Permanent)\nLocation: Bole Atlas\nContact: Sara Tesfaye (0911998877)",
+      "id": "MSG-3203706",
+      "createdAt": "2026-11-30T06:54:04.706Z"
+    },
+    {
+      "fullName": "Abebe Kebede",
+      "phone": "0911223344",
+      "subject": "Pipe inspection inquiry",
+      "message": "[የተሟላ የቧንቧ ሥራ — ከዝርጋታ እስከ ርክክብ] Need urgent water line inspection at Bole office building.",
+      "id": "MSG-8888807",
+      "createdAt": "2026-11-30T06:53:51.807Z"
+    },
+    {
       "fullName": "Abebe Tadesse",
       "phone": "0912453752",
       "subject": "Technician Staffing Application: የPP-R፣ PVC እና Copper መስመር ስራ",

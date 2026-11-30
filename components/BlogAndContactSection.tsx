@@ -5,7 +5,6 @@ import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Clock,
   Mail,
   MapPin,
@@ -13,23 +12,17 @@ import {
   Send,
   X,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { isValidEthiopianPhone } from '@/lib/commerce/cart';
 import type { BlogArticle, ContactInput } from '@/lib/commerce/types';
 import { BLOG_ARTICLES, COMPANY_INFO } from '@/lib/data/catalog';
 import { MEDIA_ASSETS } from '@/lib/data/media';
 import { useLanguage } from '@/lib/i18n/context';
-import FaqAccordionSection from './FaqAccordionSection';
-import OfficeGoogleMap from './OfficeGoogleMap';
+import AnimatedSuccessCheck from './AnimatedSuccessCheck';
 import PreFooterCtaBanner from './PreFooterCtaBanner';
 import ScrollReveal from './ScrollReveal';
 
-interface BlogAndContactSectionProps {
-  mapsApiKey: string;
-}
-
-export default function BlogAndContactSection({
-  mapsApiKey,
-}: BlogAndContactSectionProps) {
+export default function BlogAndContactSection() {
   const { locale, t } = useLanguage();
   const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
 
@@ -208,9 +201,6 @@ export default function BlogAndContactSection({
         </div>
       </section>
 
-      {/* Frequently Asked Questions Accordion */}
-      <FaqAccordionSection />
-
       {/* Contact Section */}
       <section
         id="contact"
@@ -316,32 +306,6 @@ export default function BlogAndContactSection({
                   </div>
                 </div>
               </dl>
-
-              {/* Office Location Map Card */}
-              <div
-                data-testid="office-map-card"
-                className="mt-8 overflow-hidden rounded-2xl border border-[rgba(212,175,55,0.28)] bg-[#12161C]"
-              >
-                <OfficeGoogleMap apiKey={mapsApiKey} />
-
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-                  <span className="text-xs text-[#A1A8B3]">
-                    {t.brand.mapNearby}
-                  </span>
-                  <a
-                    href={COMPANY_INFO.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[rgba(212,175,55,0.4)] bg-[#161B22] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#D4AF37] hover:text-[#0B0D10] whitespace-nowrap shrink-0 group"
-                  >
-                    <span>{t.contact.openGoogleMapsBtn}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 text-[#D4AF37] transition-colors group-hover:text-[#0B0D10]"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </div>
-              </div>
             </ScrollReveal>
 
             <ScrollReveal
@@ -366,11 +330,14 @@ export default function BlogAndContactSection({
                 )}
 
                 {sentRefId && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3 text-xs text-[#F5F2EB]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                      aria-hidden="true"
-                    />
+                  <motion.div
+                    role="status"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.24, ease: 'easeOut' }}
+                    className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3 text-xs text-[#F5F2EB]"
+                  >
+                    <AnimatedSuccessCheck />
                     <span>
                       {t.contact.successMessagePrefix} (
                       <strong className="font-mono text-[#D4AF37]">
@@ -378,7 +345,7 @@ export default function BlogAndContactSection({
                       </strong>
                       ){t.contact.successMessageSuffix}
                     </span>
-                  </div>
+                  </motion.div>
                 )}
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -526,9 +493,6 @@ export default function BlogAndContactSection({
               </a>
               <a href="#blog" className="transition-colors hover:text-[#D4AF37]">
                 {t.header.blog}
-              </a>
-              <a href="#faq" className="transition-colors hover:text-[#D4AF37]">
-                {t.footer.faqLink}
               </a>
               <a
                 href="#contact"

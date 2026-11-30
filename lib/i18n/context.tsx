@@ -15,6 +15,7 @@ import {
   type Locale,
   type TranslationDictionary,
 } from './index';
+import { toggleAmharicEnglish } from './switcher';
 
 const LOCALE_STORAGE_KEY = 'yohannes_plumbing_locale_v1';
 const LOCALE_CHANGE_EVENT = 'yohannes-locale-change';
@@ -44,12 +45,14 @@ function getServerLocaleSnapshot(): Locale {
 interface LanguageContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
+  toggleLanguage: () => void;
   t: TranslationDictionary;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
   locale: DEFAULT_LOCALE,
   setLocale: () => {},
+  toggleLanguage: () => {},
   t: getTranslations(DEFAULT_LOCALE),
 });
 
@@ -71,6 +74,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const toggleLanguage = useCallback(() => {
+    setLocale(toggleAmharicEnglish(getLocaleSnapshot()));
+  }, [setLocale]);
+
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = t.meta.title;
@@ -81,7 +88,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [locale, t.meta.title, t.meta.description]);
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t }}>
+    <LanguageContext.Provider value={{ locale, setLocale, toggleLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );

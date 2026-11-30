@@ -378,12 +378,54 @@ export const en: TranslationDictionary = {
       quoteSubjectPrefix: 'Free Quote',
       realEstateInquiryOption: 'Real Estate Plumbing Project',
     },
+    testimonials: {
+      eyebrow: 'Verified Social Proof',
+      headline: 'Client Testimonials',
+      subcopy:
+        'Feedback from construction teams, facility operators, and property managers we support across Addis Ababa.',
+      items: [
+        {
+          id: 'TST-01',
+          quote:
+            'Tirat Plumbing completed our full PP-R riser and drainage installation on schedule and passed the 16 Bar hydrostatic test with zero rework.',
+          clientRole: 'Project Engineer · G+12 Residential Tower',
+          projectType: 'New Construction',
+          location: 'Bole Medhanialem, Addis Ababa',
+        },
+        {
+          id: 'TST-02',
+          quote:
+            'Their dedicated maintenance technicians keep our water heaters, Booster Pumps, and guest-room lines running smoothly with zero downtime.',
+          clientRole: 'Operations Manager · Hospitality Facility',
+          projectType: 'Building Maintenance',
+          location: 'Kazanchis, Addis Ababa',
+        },
+        {
+          id: 'TST-03',
+          quote:
+            'Neat Copper manifold work, transparent itemized quotes, and clean site handover without disturbing finished ceramics or walls.',
+          clientRole: 'Development Coordinator · Multi-Villa Compound',
+          projectType: 'Real Estate Plumbing',
+          location: 'CMC, Addis Ababa',
+        },
+        {
+          id: 'TST-04',
+          quote:
+            'When a main riser valve failed overnight, their 24/7 dispatch crew isolated the leak within the hour and restored full building pressure.',
+          clientRole: 'Facilities Supervisor · Residential Complex',
+          projectType: 'Emergency & Maintenance',
+          location: 'Ayat, Addis Ababa',
+        },
+      ],
+    },
     footer: {
       summary:
         'ጥራት ፕላምቢንግ (Tirat Plumbing) delivers plumbing repairs, installations, and real estate contracting across Addis Ababa.',
       hoursLabel: 'Hours',
       contactHeading: 'Contact',
       navigationHeading: 'Links',
+      socialHeading: 'Connect With Us',
+      socialSubcopy: 'Message us directly for fast quotes, updates, and 24/7 support.',
     },
   },
   preFooterCta: {
@@ -789,7 +831,7 @@ export const en: TranslationDictionary = {
     phoneInputLabel: 'Phone Number',
     phoneInputPlaceholder: '0912453752',
     subjectLabel: 'Subject',
-    subjectPlaceholder: 'e.g. Booster Pump or PP-R quote',
+    subjectPlaceholder: 'e.g. Complete plumbing for a new building or renovation',
     messageLabel: 'Message',
     messagePlaceholder: 'Describe what you need...',
     sendBtn: 'Send Message',
@@ -857,6 +899,49 @@ export const en: TranslationDictionary = {
       },
     ],
   },
+  insights: {
+    eyebrow: 'Expert Plumbing Insights',
+    heading: 'Articles & Practical Guides on Water System Maintenance',
+    description:
+      'Field-tested advice from Tirat Plumbing engineers on PPR, PVC, and Copper pipe selection, hidden leak detection, and Booster Pump reliability across Addis Ababa.',
+    filterAriaLabel: 'Filter plumbing insight guides by topic',
+    filters: {
+      all: 'All Guides',
+      materials: 'Pipe Materials',
+      leaks: 'Leak Prevention',
+      pumps: 'Pumps & Tanks',
+    },
+    checklistEyebrow: 'Preventive Water System Care',
+    checklistHeading: '4 Essential Maintenance Tips to Prevent Costly Repairs',
+    checklistItems: [
+      {
+        id: 'TIP-01',
+        frequency: 'Every 6 Months',
+        title: 'Clean Water Tanks & Check Float Valves',
+        tip: 'Flush sediment from rooftop and ground storage tanks twice a year and test Float Valves so grit never clogs bathroom Mixers or shower cartridges.',
+      },
+      {
+        id: 'TIP-02',
+        frequency: 'Monthly',
+        title: 'Water Meter Idle Leak Check',
+        tip: 'Turn off every tap and cistern fill valve for 15 minutes; if the main water meter dial still moves, schedule Leak Detection before wall dampness spreads.',
+      },
+      {
+        id: 'TIP-03',
+        frequency: 'Quarterly',
+        title: 'Verify Booster Pump Dry-Run & Check Valve',
+        tip: 'Confirm Dry-Run Protection trips properly during municipal water cuts and inspect the brass Check Valve so water does not surge backward into the pump.',
+      },
+      {
+        id: 'TIP-04',
+        frequency: 'Every 6 Months',
+        title: 'Exercise Main Ball Valves & Angle Valves',
+        tip: 'Open and close main brass Ball Valves and under-sink Angle Valves twice a year so mineral scale never locks them shut during an urgent pipe burst.',
+      },
+    ],
+    consultCtaBtn: 'Schedule Maintenance Inspection',
+    footerLink: 'Plumbing Insights',
+  },
   footer: {
     bookingLink: 'Booking',
     faqLink: 'FAQ',
@@ -901,7 +986,8 @@ export const en: TranslationDictionary = {
       phoneLabel: 'Phone Number',
       phonePlaceholder: '0912453752',
       notesLabel: 'Notes (Optional)',
-      notesPlaceholder: 'e.g. Floors, Booster Pump, or shift hours',
+      notesPlaceholder:
+        'e.g. Shift hours, number of buildings, or specific maintenance needs',
       submitBtn: 'Submit Request',
       submittingBtn: 'Submitting...',
       telegramBtn: 'Telegram',

@@ -304,11 +304,48 @@ export interface TranslationDictionary {
       quoteSubjectPrefix: string;
       realEstateInquiryOption: string;
     };
+    testimonials: {
+      eyebrow: string;
+      headline: string;
+      subcopy: string;
+      items: [
+        {
+          id: string;
+          quote: string;
+          clientRole: string;
+          projectType: string;
+          location: string;
+        },
+        {
+          id: string;
+          quote: string;
+          clientRole: string;
+          projectType: string;
+          location: string;
+        },
+        {
+          id: string;
+          quote: string;
+          clientRole: string;
+          projectType: string;
+          location: string;
+        },
+        {
+          id: string;
+          quote: string;
+          clientRole: string;
+          projectType: string;
+          location: string;
+        }
+      ];
+    };
     footer: {
       summary: string;
       hoursLabel: string;
       contactHeading: string;
       navigationHeading: string;
+      socialHeading: string;
+      socialSubcopy: string;
     };
   };
   preFooterCta: {
@@ -541,6 +578,28 @@ export interface TranslationDictionary {
     emergencyCardBody: string;
     askQuestionBtn: string;
     items: LocalizedFaqItem[];
+  };
+  insights: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    filterAriaLabel: string;
+    filters: {
+      all: string;
+      materials: string;
+      leaks: string;
+      pumps: string;
+    };
+    checklistEyebrow: string;
+    checklistHeading: string;
+    checklistItems: [
+      { id: 'TIP-01'; frequency: string; title: string; tip: string },
+      { id: 'TIP-02'; frequency: string; title: string; tip: string },
+      { id: 'TIP-03'; frequency: string; title: string; tip: string },
+      { id: 'TIP-04'; frequency: string; title: string; tip: string }
+    ];
+    consultCtaBtn: string;
+    footerLink: string;
   };
   footer: {
     bookingLink: string;

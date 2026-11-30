@@ -376,12 +376,54 @@ export const ti: TranslationDictionary = {
       quoteSubjectPrefix: 'ነጻ ዋጋ',
       realEstateInquiryOption: 'ፕሮጀክት ቧንቧ ሪል እስቴት',
     },
+    testimonials: {
+      eyebrow: 'ዝተረጋገጸ እምነት ዓማዊል',
+      headline: 'ምስክርነት ዓማዊል',
+      subcopy:
+        'ኣብ ኣዲስ ኣበባ ብህንጸትን ቀጻሊ ጽገና ህንጻን ካብ እንድግፎም ዓማዊል ዝተዋህቡ ርእይቶታት።',
+      items: [
+        {
+          id: 'TST-01',
+          quote:
+            'Tirat Plumbing ምሉእ መስመር PP-Rን ፍሳስን ኣብ ሰዓቱ ዛዚሙ ፍተሻ ጸቕጢ 16 Bar ብዘይ ዝኾነ ስግኣት ኣሕሊፍዎ።',
+          clientRole: 'መሃንድስ ፕሮጀክት · መንበሪ ህንጻ G+12',
+          projectType: 'ሓድሽ ህንጻ',
+          location: 'ቦሌ መድኃኔዓለም፣ ኣዲስ ኣበባ',
+        },
+        {
+          id: 'TST-02',
+          quote:
+            'ዝምደቡልና ክኢላታት ጽገና መውዓዪ ማይ፣ Booster Pumpን መስመራት ኣጋይሽን ብዘይ ምቁራጽ ክሰርሑ ብትግሃት ይከታተሉ።',
+          clientRole: 'ሓላፊ ስራሕ · ሆቴልን መዕረፊን',
+          projectType: 'ጽገና ህንጻ',
+          location: 'ካዛንቺስ፣ ኣዲስ ኣበባ',
+        },
+        {
+          id: 'TST-03',
+          quote:
+            'ጽሩይ ስራሕ Copper ማኒፎልድ፣ ንጹር ዝርዝር ዋጋን ሴራሚክ ከይተጎድአ ብጽሬት ዝተፈጸመ ርክክብን ረኺብና።',
+          clientRole: 'ኣተሓባባሪ ህንጸት · ቪላ ኮምፓውንድ',
+          projectType: 'ቧንቧ ሪል እስቴት',
+          location: 'CMC፣ ኣዲስ ኣበባ',
+        },
+        {
+          id: 'TST-04',
+          quote:
+            'ለይቲ ቀንዲ ቫልቭ መስመር ምስ ተበላሸወ ጉጅለ 24/7 Emergency ብቕልጡፍ በጺሖም ፍሳስ ብምቁራጽ ጸቕጢ ማይ መሊሶምዎ።',
+          clientRole: 'ተቆጻጻሪ ፋሲሊቲ · ህንጻ ኣፓርታማ',
+          projectType: 'ህጹጽን ጽገናን',
+          location: 'ኣያት፣ ኣዲስ ኣበባ',
+        },
+      ],
+    },
     footer: {
       summary:
         'ጥራት ፕላምቢንግ (Tirat Plumbing) ኣብ ኣዲስ ኣበባ እሙን ጽገና ቧንቧ፣ ዝርጋሐን ኮንትራክቲንግ ሪል እስቴትን ይህብ።',
       hoursLabel: 'ሰዓት',
       contactHeading: 'ኣድራሻ',
       navigationHeading: 'መውጽኢ',
+      socialHeading: 'ርኸቡና / ተኸታተሉና',
+      socialSubcopy: 'ንቅልጡፍ ግምት ዋጋን ህጹጽ ሓገዝን ብቐጥታ ርኸቡና።',
     },
   },
   preFooterCta: {
@@ -784,7 +826,7 @@ export const ti: TranslationDictionary = {
     phoneInputLabel: 'ቁጽሪ ስልኪ',
     phoneInputPlaceholder: '0912453752',
     subjectLabel: 'ኣርእስቲ',
-    subjectPlaceholder: 'ንኣብነት፡ Booster Pump ወይ PPR',
+    subjectPlaceholder: 'ንኣብነት፡ ምሉእ ስራሕ ቧንቧ ሓድሽ ህንጻ ወይ ሕድሳት ቧንቧ',
     messageLabel: 'መልእኽቲ',
     messagePlaceholder: 'ትደልይዎ ብሓጺሩ ጽሓፉ...',
     sendBtn: 'ስደድ',
@@ -852,6 +894,49 @@ export const ti: TranslationDictionary = {
       },
     ],
   },
+  insights: {
+    eyebrow: 'ምኽርታት ክኢላታት ቧንቧ (Expert Plumbing Insights)',
+    heading: 'ብዛዕባ ጽገና ስርዓት ማይን ምክልኻል ብልሽትን ጽሑፋትን ምኽርታትን',
+    description:
+      'ኣብ ኣዲስ ኣበባ ንዝርከቡ ገዛውትን ህንጻታትን ብዛዕባ ምርጫ ቧንቧ PPR፣ PVC ከምኡውን Copper፣ ምልላይ ዝተሓብአ ፍሳስ ማይን ክንክን Booster Pumpን ካብ ክኢላታት ጥራት ፕላምቢንግ ዝተዳለዉ ግብራዊ መምርሒታት።',
+    filterAriaLabel: 'መምርሒታት ቧንቧ ብኣርእስቲ ምረጹ',
+    filters: {
+      all: 'ኩሎም መምርሒታት',
+      materials: 'ኣቕሑ ቧንቧ',
+      leaks: 'ምክልኻል ፍሳስ',
+      pumps: 'ፓምፕን ታንከርን',
+    },
+    checklistEyebrow: 'ቅድመ-ጥንቃቐ ጽገና ስርዓት ማይ',
+    checklistHeading: 'ከቢድ ብልሽት ዝከላኸሉ 4 ኣገደስቲ ምኽርታት ጽገና',
+    checklistItems: [
+      {
+        id: 'TIP-01',
+        frequency: 'ኣብ ነፍሲ ወከፍ 6 ወርሒ',
+        title: 'ጽሬት ታንከር ማይን ምርመራ Float Valveን',
+        tip: 'ረስሓት ናብ Mixersን ርእሲ ሻወርን ኣትዩ ከይዓጽዎ ናይ ናሕስን ትሕቲ መሬትን ታንከራት ኣብ ዓመት ክልተ ግዜ ኣጽርዩ፤ Float Valve ምስራሑ ኣረጋግጹ።',
+      },
+      {
+        id: 'TIP-02',
+        frequency: 'ወርሓዊ',
+        title: 'ብቆጻሪ ማይ ዝተሓብአ ፍሳስ ምርመራ',
+        tip: 'ኩሎም ቧንቧታት ገዛ ን15 ደቒቕ ዕጸዉ፤ ቆጻሪ ማይ ገና ዝዘውር እንተኾይኑ ርጥበት መንደቕ ከየበላሸወ ክኢላ Leak Detection ጸውዑ።',
+      },
+      {
+        id: 'TIP-03',
+        frequency: 'ኣብ ነፍሲ ወከፍ 3 ወርሒ',
+        title: 'Booster Pump Dry-Run Protection ከምኡውን Check Valve',
+        tip: 'ማይ ክቋረጽ እንከሎ Dry-Run Protection ነቲ ፓምፕ ብግዜ ምቁራጹ ኣረጋግጹ፤ ማይ ንድሕሪት ከይምለስ ብራስ Check Valve ፈትሹ።',
+      },
+      {
+        id: 'TIP-04',
+        frequency: 'ኣብ ነፍሲ ወከፍ 6 ወርሒ',
+        title: 'ዋና Ball Valve ከምኡውን Angle Valve ምልምማድ',
+        tip: 'ኣብ ህጹጽ ምፍንጃር ቧንቧ ከይደርቁ ኣብ ትሕቲ ሲንክ ዘለዉ Angle Valve ከምኡውን ዋና Ball Valve ኣብ 6 ወርሒ ሓንሳብ ብምዕጻውን ብምኽፋትን ኣለማምዱ።',
+      },
+    ],
+    consultCtaBtn: 'ናይ ክኢላ ምርመራ ቆጸራ ሕተቱ',
+    footerLink: 'ምኽርታት ክኢላታት',
+  },
   footer: {
     bookingLink: 'ቆጸራ (Booking)',
     faqLink: 'ሕቶታት (FAQ)',
@@ -895,7 +980,8 @@ export const ti: TranslationDictionary = {
       phoneLabel: 'ቁጽሪ ስልኪ',
       phonePlaceholder: '0912453752',
       notesLabel: 'መዘኻኸሪ (ኣማራጺ)',
-      notesPlaceholder: 'ንኣብነት በዝሒ ደርቢ፣ Booster Pump ወይ ሰዓት',
+      notesPlaceholder:
+        'ንኣብነት፡ ሰዓት ስራሕ፣ በዝሒ ህንጻ ወይ ፍሉይ ድሌት ጽገና ጽሓፉ',
       submitBtn: 'ሕቶ ስደድ',
       submittingBtn: 'ይስደድ ኣሎ...',
       telegramBtn: 'Telegram',

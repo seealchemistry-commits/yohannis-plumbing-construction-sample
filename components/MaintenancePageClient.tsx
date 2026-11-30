@@ -6,10 +6,10 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   Building2,
-  CheckCircle2,
   Send,
   Wrench,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { COMPANY_INFO } from '@/lib/data/catalog';
 import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
 import {
@@ -21,7 +21,9 @@ import {
   type TechnicianApplicationInput,
 } from '@/lib/maintenance/forms';
 import tiratLogoMark from '../public/assets/tirat-logo-mark.png';
+import AnimatedSuccessCheck from './AnimatedSuccessCheck';
 import FloatingWhatsAppButton from './FloatingWhatsAppButton';
+import FooterSocialSection from './FooterSocialSection';
 import SiteHeader from './SiteHeader';
 
 type MaintenanceTab = 'client' | 'technician';
@@ -107,6 +109,7 @@ function MaintenancePageContent() {
         body: JSON.stringify({
           fullName: contactName.trim(),
           phone: clientPhone.trim(),
+          serviceType: `${copy.clientForm.title} — ${currentClientInput.facilityType}`,
           subject: `Maintenance Request: ${currentClientInput.facilityType} (${currentClientInput.location.trim()})`,
           message: summary,
           locale,
@@ -156,6 +159,7 @@ function MaintenancePageContent() {
         body: JSON.stringify({
           fullName: techName.trim(),
           phone: techPhone.trim(),
+          serviceType: copy.technicianForm.title,
           subject: `Technician Staffing Application: ${currentTechInput.specialty}`,
           message: summary,
           locale,
@@ -308,29 +312,33 @@ function MaintenancePageContent() {
                   )}
 
                   {clientRefId && (
-                    <div
+                    <motion.div
                       role="status"
                       data-testid="client-maintenance-success"
-                      className="rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-4 text-xs text-emerald-100"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, ease: 'easeOut' }}
+                      className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
                     >
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
+                      />
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                          aria-hidden="true"
-                        />
+                        <AnimatedSuccessCheck variant="gold" />
                         <div>
                           <p className="font-bold text-[#F8FAFC]">
                             {copy.clientForm.successTitle} ·{' '}
-                            <span className="font-mono text-[#D4AF37]">
+                            <span className="font-mono text-[#F5D77F]">
                               {copy.clientForm.refPrefix}: {clientRefId}
                             </span>
                           </p>
-                          <p className="mt-1 text-emerald-200/90">
+                          <p className="mt-1 text-[#CBD5E1]">
                             {copy.clientForm.successBody}
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -496,29 +504,33 @@ function MaintenancePageContent() {
                   )}
 
                   {techRefId && (
-                    <div
+                    <motion.div
                       role="status"
                       data-testid="technician-apply-success"
-                      className="rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-4 text-xs text-emerald-100"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, ease: 'easeOut' }}
+                      className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
                     >
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
+                      />
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                          aria-hidden="true"
-                        />
+                        <AnimatedSuccessCheck variant="gold" />
                         <div>
                           <p className="font-bold text-[#F8FAFC]">
                             {copy.technicianForm.successTitle} ·{' '}
-                            <span className="font-mono text-[#D4AF37]">
+                            <span className="font-mono text-[#F5D77F]">
                               {copy.technicianForm.refPrefix}: {techRefId}
                             </span>
                           </p>
-                          <p className="mt-1 text-emerald-200/90">
+                          <p className="mt-1 text-[#CBD5E1]">
                             {copy.technicianForm.successBody}
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -655,7 +667,7 @@ function MaintenancePageContent() {
       <footer className="bg-[#070708] pt-14 pb-24 text-[#A1A8B3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            <div className="md:col-span-5">
+            <div className="md:col-span-4">
               <div className="flex items-center gap-2.5">
                 <Image
                   src={tiratLogoMark}
@@ -672,7 +684,7 @@ function MaintenancePageContent() {
               </p>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
                 {footerCopy.contactHeading}
               </p>
@@ -696,7 +708,7 @@ function MaintenancePageContent() {
               </ul>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="md:col-span-2">
               <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
                 {footerCopy.navigationHeading}
               </p>
@@ -727,6 +739,10 @@ function MaintenancePageContent() {
                   </Link>
                 </li>
               </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <FooterSocialSection />
             </div>
           </div>
 

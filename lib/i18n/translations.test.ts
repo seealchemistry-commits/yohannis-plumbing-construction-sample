@@ -80,6 +80,8 @@ describe('4-language i18n dictionary, contractor sections & project registry', (
       assert.equal(dict.contractor.storyBanner.highlightItems.length, 3);
       assert.equal(dict.contractor.whyChooseUs.items.length, 6);
       assert.equal(dict.contractor.process.steps.length, 4);
+      assert.equal(dict.contractor.testimonials.items.length, 4);
+      assert.equal(dict.insights.checklistItems.length, 4);
       assert.ok(dict.maintenancePage.subcopy.includes('Tirat Plumbing'));
       assert.equal(dict.maintenancePage.clientForm.engagementTypes.length, 2);
       assert.equal(dict.footer.builtByPrefix, 'Built & maintained by');

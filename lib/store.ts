@@ -203,6 +203,7 @@ export async function createContactMessage(
     ...input,
     fullName: input.fullName.trim(),
     phone: input.phone.trim(),
+    serviceType: input.serviceType?.trim() || undefined,
     subject: input.subject.trim(),
     message: input.message.trim(),
     id: generateReferenceCode('MSG'),

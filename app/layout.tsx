@@ -4,6 +4,7 @@ import {
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from 'next/font/google';
+import { ThemeProvider } from '@/lib/theme/context';
 import './globals.css';
 
 const ethiopic = Noto_Sans_Ethiopic({
@@ -26,6 +27,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
   display: 'swap',
 });
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('tirat_plumbing_theme_v1');var m=(t==='light'||t==='dark')?t:'light';var r=document.documentElement;r.setAttribute('data-theme',m);r.classList.toggle('dark',m==='dark');r.classList.toggle('light',m==='light');r.style.colorScheme=m;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: 'ጥራት ፕላምቢንግ | Tirat Plumbing — Reliable Plumbing & Real Estate Contracting',
@@ -53,11 +56,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       suppressHydrationWarning
       className={`${ethiopic.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen bg-[#0A0A0B] text-[#F5F2EB]">
-        {children}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[var(--bg-page)] text-[var(--text-body)]"
+      >
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

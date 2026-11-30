@@ -78,28 +78,28 @@ export default function ProjectsAndCertificatesSection({
   return (
     <section
       id="projects"
-      className="border-b border-white/[0.08] bg-[#0A0A0B] py-20 lg:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] py-20 transition-colors duration-200 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header & Dynamic Count */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <ScrollReveal className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.08em] text-[#F59E0B] uppercase">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[var(--accent-gold)] uppercase">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-[#F8FAFC] sm:text-3xl lg:text-4xl">
+            <h2 className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
               {copy.headline}
             </h2>
-            <p className="mt-4 text-sm leading-[1.75] text-[#A1A8B3] sm:text-base">
+            <p className="mt-4 text-sm leading-[1.75] text-[var(--text-muted)] sm:text-base">
               {copy.subcopy}
             </p>
           </ScrollReveal>
 
           <div
             data-testid="projects-total-count"
-            className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-xl border border-[#F59E0B]/30 bg-[#111214] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] lg:self-end"
+            className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs dark:border-[#F59E0B]/30 dark:shadow-none lg:self-end"
           >
-            <Building2 className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+            <Building2 className="h-4 w-4 text-[var(--accent-amber)]" aria-hidden="true" />
             <span className="tabular-nums">{copy.countLabel(counts.total)}</span>
           </div>
         </div>
@@ -123,13 +123,13 @@ export default function ProjectsAndCertificatesSection({
                 className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0B]'
-                    : 'border-white/[0.1] bg-[#111214] text-[#CBD5E1] hover:border-[#F59E0B]/45 hover:text-[#F8FAFC]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[#F59E0B]/45 hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`font-mono tabular-nums text-[11px] font-bold ${
-                    active ? 'text-[#0A0A0B]' : 'text-[#F59E0B]'
+                    active ? 'text-[#0A0A0B]' : 'text-[var(--accent-amber)]'
                   }`}
                 >
                   {tab.count}
@@ -152,11 +152,11 @@ export default function ProjectsAndCertificatesSection({
               <ScrollReveal key={project.id} delay={idx * 0.05}>
                 <article
                   data-testid={`project-card-${project.id}`}
-                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111214] transition-colors hover:border-[#F59E0B]/40"
+                  className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_4px_16px_-6px_rgba(15,23,42,0.07)] dark:shadow-none transition-colors hover:border-[#D97706]/55 dark:hover:border-[#F59E0B]/45"
                 >
                   <div>
                     {/* Clean Photography Frame — No text badges overlapping photo subjects */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0A0A0B]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
                       <Image
                         src={PROJECT_IMAGE_MAP[project.imageKey]}
                         alt={localized.title}
@@ -174,8 +174,8 @@ export default function ProjectsAndCertificatesSection({
                           data-testid={`project-status-${project.id}`}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold ${
                             isHandedOver
-                              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                              : 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]'
+                              ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                              : 'border-amber-600/35 bg-amber-50 text-amber-900 dark:border-[#F59E0B]/45 dark:bg-[#F59E0B]/15 dark:text-[#D4AF37]'
                           }`}
                         >
                           {isHandedOver ? (
@@ -186,19 +186,19 @@ export default function ProjectsAndCertificatesSection({
                           <span>{statusLabel}</span>
                         </span>
 
-                        <span className="font-mono tabular-nums text-xs text-[#A1A8B3]">
+                        <span className="font-mono tabular-nums text-xs text-[var(--text-muted)]">
                           {project.code} · {project.completionLabel}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 text-xl font-bold leading-snug text-[#F8FAFC]">
+                      <h3 className="mt-4 text-xl font-bold leading-snug text-[var(--text-primary)]">
                         {localized.title}
                       </h3>
 
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A1A8B3]">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
                         <span className="inline-flex items-center gap-1.5">
                           <MapPin
-                            className="h-3.5 w-3.5 text-[#F59E0B]"
+                            className="h-3.5 w-3.5 text-[var(--accent-amber)]"
                             aria-hidden="true"
                           />
                           <span>{localized.location}</span>
@@ -208,7 +208,7 @@ export default function ProjectsAndCertificatesSection({
                       </div>
 
                       {project.certificateRef && (
-                        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F59E0B]">
+                        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-gold)]">
                           <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
                             {copy.certificatePrefix}: {project.certificateRef}
@@ -216,21 +216,21 @@ export default function ProjectsAndCertificatesSection({
                         </p>
                       )}
 
-                      <p className="mt-3.5 text-sm leading-[1.7] text-[#CBD5E1]">
+                      <p className="mt-3.5 text-sm leading-[1.7] text-[var(--text-secondary)]">
                         {localized.scopeSummary}
                       </p>
                     </div>
                   </div>
 
                   {/* Card Actions */}
-                  <div className="flex flex-wrap items-center gap-3 border-t border-white/[0.06] px-6 py-4 sm:px-7">
+                  <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] px-6 py-4 sm:px-7">
                     <button
                       type="button"
                       data-testid={`project-details-btn-${project.id}`}
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/[0.12] bg-[#16181D] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#F59E0B]/50 hover:text-[#F59E0B] whitespace-nowrap"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-hover)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[#F59E0B]/50 hover:text-[var(--accent-amber)] whitespace-nowrap"
                     >
-                      <Eye className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+                      <Eye className="h-3.5 w-3.5 text-[var(--accent-amber)]" aria-hidden="true" />
                       <span>{copy.viewDetailsBtn}</span>
                     </button>
 
@@ -240,7 +240,7 @@ export default function ProjectsAndCertificatesSection({
                       onClick={() =>
                         onRequestProjectQuote(localized.title, project.code)
                       }
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#F59E0B]/15 px-4 py-2 text-xs font-bold text-[#F59E0B] transition-colors hover:bg-[#F59E0B] hover:text-[#0A0A0B] whitespace-nowrap"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#D97706]/35 bg-amber-50 px-4 py-2 text-xs font-bold text-[#92400E] transition-colors hover:border-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#0A0A0B] dark:border-[#F59E0B]/30 dark:bg-[#F59E0B]/15 dark:text-[var(--accent-gold)] dark:hover:text-[#0A0A0B] whitespace-nowrap"
                     >
                       <span>{copy.requestSimilarBtn}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -264,18 +264,18 @@ export default function ProjectsAndCertificatesSection({
         >
           <div
             data-testid="project-detail-modal"
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#F59E0B]/35 bg-[#111214] shadow-2xl"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#F59E0B]/35 bg-[var(--bg-card)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#111214] px-6 py-4">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold text-[#F59E0B]">
+                <span className="font-mono text-xs font-bold text-[var(--accent-amber)]">
                   {selectedProject.code}
                 </span>
-                <span aria-hidden="true" className="text-[#A1A8B3]">
+                <span aria-hidden="true" className="text-[var(--text-muted)]">
                   ·
                 </span>
-                <span className="text-xs font-semibold text-[#F8FAFC]">
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
                   {selectedProject.status === 'handed_over'
                     ? copy.statusHandedOver
                     : copy.statusCompletingSoon}
@@ -286,14 +286,14 @@ export default function ProjectsAndCertificatesSection({
                 data-testid="project-modal-close"
                 onClick={() => setSelectedProject(null)}
                 aria-label={copy.closeModalAria}
-                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border border-white/[0.12] bg-[#16181D] text-[#A1A8B3] hover:border-[#F59E0B]/60 hover:text-[#F8FAFC]"
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card-hover)] text-[var(--text-muted)] hover:border-[#F59E0B]/60 hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="p-6 sm:p-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#0A0A0B]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]">
                 <Image
                   src={PROJECT_IMAGE_MAP[selectedProject.imageKey]}
                   alt={selectedProject.copy[locale].title}
@@ -306,16 +306,16 @@ export default function ProjectsAndCertificatesSection({
               </div>
 
               <div className="mt-5">
-                <h3 className="text-xl font-bold text-[#F8FAFC] sm:text-2xl">
+                <h3 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
                   {selectedProject.copy[locale].title}
                 </h3>
-                <p className="mt-1.5 text-xs text-[#A1A8B3]">
+                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
                   {selectedProject.copy[locale].location} ·{' '}
                   {selectedProject.unitsOrScale} ·{' '}
                   {selectedProject.completionLabel}
                 </p>
                 {selectedProject.certificateRef && (
-                  <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F59E0B]">
+                  <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-amber)]">
                     <FileCheck2 className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {copy.certificatePrefix}: {selectedProject.certificateRef}
@@ -324,27 +324,27 @@ export default function ProjectsAndCertificatesSection({
                 )}
               </div>
 
-              <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#0A0A0B] p-4 sm:p-5">
-                <p className="text-xs font-bold tracking-wide text-[#F59E0B] uppercase">
+              <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:p-5">
+                <p className="text-xs font-bold tracking-wide text-[var(--accent-amber)] uppercase">
                   {copy.modalHandoverHeading}
                 </p>
-                <p className="mt-2 text-sm leading-[1.7] text-[#E2E8F0]">
+                <p className="mt-2 text-sm leading-[1.7] text-[var(--text-body)]">
                   {selectedProject.copy[locale].handoverNote}
                 </p>
               </div>
 
               <div className="mt-6">
-                <p className="text-xs font-bold tracking-wide text-[#F8FAFC] uppercase">
+                <p className="text-xs font-bold tracking-wide text-[var(--text-primary)] uppercase">
                   {copy.modalDeliverablesHeading}
                 </p>
                 <ul className="mt-3 space-y-2.5">
                   {selectedProject.copy[locale].deliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-[#CBD5E1]"
+                      className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
                     >
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber)]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -353,7 +353,7 @@ export default function ProjectsAndCertificatesSection({
                 </ul>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-5">
+              <div className="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] pt-5">
                 <button
                   type="button"
                   data-testid="project-modal-quote-btn"

@@ -377,12 +377,54 @@ export const om: TranslationDictionary = {
       quoteSubjectPrefix: 'Tilmaama Bilisaa',
       realEstateInquiryOption: 'Pirojektii Plumbing Real Estate',
     },
+    testimonials: {
+      eyebrow: 'Amanamummaa Mirkanaa’e',
+      headline: 'Yaada Maamiltootaa',
+      subcopy:
+        'Yaada gareen ijaarsaa, bulchitoonni gamoo fi dhaabbileen Addis Ababaa keessatti tajaajiluun kennan.',
+      items: [
+        {
+          id: 'TST-01',
+          quote:
+            'Tirat Plumbing diriirsa PP-R fi sarara dhangala’aa keenya yeroo qabame keessatti xumuree qorannoo dhiibbaa 16 Bar rakkoo malee darbe.',
+          clientRole: 'Injinera Pirojektii · Gamoo Jireenyaa G+12',
+          projectType: 'Ijaarsa Haaraa',
+          location: 'Bole Medhanialem, Addis Ababaa',
+        },
+        {
+          id: 'TST-02',
+          quote:
+            'Ogeeyyiin suphaa isaanii ho’isaa bishaanii, Booster Pump fi sarara mana keessummaa keenyaa addaan citinsa tokko malee eegu.',
+          clientRole: 'Hoogganaa Opareeshinii · Dhaabbata Hoteelaa',
+          projectType: 'Suphaa Gamoo',
+          location: 'Kazanchis, Addis Ababaa',
+        },
+        {
+          id: 'TST-03',
+          quote:
+            'Hojii Copper qulqulluu, tilmaama gatii ifa ta’ee fi seeraamikii osoo hin miidhin harkaan gahuu amansiisaa argineerra.',
+          clientRole: 'Qindeessaa Misoomaa · Mooraa Viillaa',
+          projectType: 'Plumbing Real Estate',
+          location: 'CMC, Addis Ababaa',
+        },
+        {
+          id: 'TST-04',
+          quote:
+            'Halkan vaalviin guddaan yeroo cabu gareen isaanii 24/7 sa’aatii tokko keessatti dhaqqabee coccoba dhaabun dhiibbaa bishaanii deebise.',
+          clientRole: 'To’ataa Faasiliitii · Gamoo Apaartamaa',
+          projectType: 'Hatattamaa & Suphaa',
+          location: 'Ayat, Addis Ababaa',
+        },
+      ],
+    },
     footer: {
       summary:
         'ጥራት ፕላምቢንግ (Tirat Plumbing) Addis Ababaa keessatti suphaa plumbing amanamaa, diriirsa fi kontiraaktara real estate kenna.',
       hoursLabel: 'Sa’aatii',
       contactHeading: 'Quunnamtii',
       navigationHeading: 'Baafata',
+      socialHeading: 'Nu Quunnamaa',
+      socialSubcopy: 'Tilmaama saffisaa fi deeggarsa 24/7’f kallattiin ergaa ergaa.',
     },
   },
   preFooterCta: {
@@ -788,7 +830,7 @@ export const om: TranslationDictionary = {
     phoneInputLabel: 'Lakkoofsa Bilbilaa',
     phoneInputPlaceholder: '0912453752',
     subjectLabel: 'Mata Duree',
-    subjectPlaceholder: 'Fkn: Booster Pump ykn PPR',
+    subjectPlaceholder: 'Fkn: Hojii plumbing guutuu gamoo haaraa ykn haaromsaa',
     messageLabel: 'Ergaa',
     messagePlaceholder: 'Waan barbaaddan gabaabinaan barreessaa...',
     sendBtn: 'Ergi',
@@ -856,6 +898,49 @@ export const om: TranslationDictionary = {
       },
     ],
   },
+  insights: {
+    eyebrow: 'Gorsa Ogeessota Plumbing (Expert Plumbing Insights)',
+    heading: 'Barreeffamoota fi Gorsa Kunuunsa Sirna Bishaanii',
+    description:
+      'Gorsa hojii irraa argame ogeessota Tirat Plumbing irraa waa’ee filannoo ujummoo PPR, PVC fi Copper, adda baasuu coccobaa dhokataa fi itti fayyadama Booster Pump.',
+    filterAriaLabel: 'Gorsa plumbing mata dureedhaan filadhaa',
+    filters: {
+      all: 'Qajeelfama Hunda',
+      materials: 'Meeshaa Ujummoo',
+      leaks: 'Ittisa Coccobaa',
+      pumps: 'Paampii fi Taankii',
+    },
+    checklistEyebrow: 'Kunuunsa Ittisa Duraa Sirna Bishaanii',
+    checklistHeading: 'Gorsa Kunuunsaa 4 Coccobaa fi Balleessaa Guddaa Ittisan',
+    checklistItems: [
+      {
+        id: 'TIP-01',
+        frequency: 'Ji’a 6’tti',
+        title: 'Taankii Bishaanii Qulqulleessuu fi Float Valve Ilaaluu',
+        tip: 'Xuraa’aan Mixers fi shawaarii keessa galee akka hin cufneef taankii baaxii fi lafa jalaa waggaatti yeroo lama qulqulleessaa, Float Valve sirriitti hojjechuu mirkaneessaa.',
+      },
+      {
+        id: 'TIP-02',
+        frequency: 'Ji’a Ji’aan',
+        title: 'Lakkooftuu Bishaaniitiin Coccoba Dhokataa Sakatta’uu',
+        tip: 'Ujummoolee manaa hunda daqiiqaa 15’f cufaa; yoo lakkooftuun ammas naanna’e jiidhinni keenyaa osoo hin babal’atin dura ogeessa Leak Detection waamaa.',
+      },
+      {
+        id: 'TIP-03',
+        frequency: 'Ji’a 3’tti',
+        title: 'Dry-Run Protection fi Check Valve Booster Pump Mirkaneessuu',
+        tip: 'Yeroo bishaan citu Dry-Run Protection paampii dhaabuu isaa fi Check Valve brass bishaan duubatti deebi’uu dhowwuu isaa sakatta’aa.',
+      },
+      {
+        id: 'TIP-04',
+        frequency: 'Ji’a 6’tti',
+        title: 'Ball Valve Ijoo fi Angle Valve Sochoosuu',
+        tip: 'Yeroo balaa ujummoo dhoo’ee akka hin jabaanneef cufaa ijoo Ball Valve fi Angle Valve ji’a 6’tti al tokko cufuu fi banuun shaakalaa.',
+      },
+    ],
+    consultCtaBtn: 'Sakatta’insa Ogeessaa Qabadhaa',
+    footerLink: 'Gorsa Ogeessotaa',
+  },
   footer: {
     bookingLink: 'Booking',
     faqLink: 'FAQ',
@@ -900,7 +985,8 @@ export const om: TranslationDictionary = {
       phoneLabel: 'Lakkoofsa Bilbilaa',
       phonePlaceholder: '0912453752',
       notesLabel: 'Yaada (Filannoo)',
-      notesPlaceholder: 'Fkn: Darbii, Booster Pump ykn sa’aatii',
+      notesPlaceholder:
+        'Fkn: Sa’aatii hojii, baay’ina gamoo ykn fedhii suphaa addaa barreessaa',
       submitBtn: 'Gaaffii Ergi',
       submittingBtn: 'Ergamaa jira...',
       telegramBtn: 'Telegram',

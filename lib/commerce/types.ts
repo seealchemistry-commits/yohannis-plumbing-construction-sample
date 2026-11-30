@@ -99,6 +99,7 @@ export interface BookingRecord extends BookingInput {
 export interface ContactInput {
   fullName: string;
   phone: string;
+  serviceType?: string;
   subject: string;
   message: string;
 }

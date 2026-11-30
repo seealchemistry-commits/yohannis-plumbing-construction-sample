@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { BookingRecord, OrderRecord } from '@/lib/commerce/types';
 import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
 import AboutPillarsSection from './AboutPillarsSection';
@@ -10,7 +10,6 @@ import EmergencyAndContactSection, {
 import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 import HeroSection from './HeroSection';
 import MiddleStoryParallaxSection from './MiddleStoryParallaxSection';
-import { installGmpQuotaTap } from './OfficeGoogleMap';
 import ProcessSection from './ProcessSection';
 import ProjectsAndCertificatesSection from './ProjectsAndCertificatesSection';
 import ServicesGridSection from './ServicesGridSection';
@@ -20,22 +19,11 @@ import WhyChooseUsSection from './WhyChooseUsSection';
 interface AbayAppProps {
   initialOrders: OrderRecord[];
   initialBookings: BookingRecord[];
-  mapsApiKey: string;
 }
 
-function AbayAppContent({ mapsApiKey }: AbayAppProps) {
+function AbayAppContent(_props: AbayAppProps) {
   const { t } = useLanguage();
-  const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [quotePreset, setQuotePreset] = useState<QuotePreset | null>(null);
-
-  useEffect(() => {
-    installGmpQuotaTap();
-    const handleQuotaExceeded = () => setQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    return () => {
-      window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    };
-  }, []);
 
   const scrollToQuoteForm = () => {
     const el = document.getElementById('contact-form') ?? document.getElementById('contact');
@@ -95,34 +83,14 @@ function AbayAppContent({ mapsApiKey }: AbayAppProps) {
     projectCode: string
   ) => {
     applyQuotePreset(
-      t.contractor.quoteForm.realEstateInquiryOption,
+      t.contractor.services.unifiedTitle,
       `${t.contractor.quoteForm.similarProjectPrefix}: ${projectTitle} (${projectCode})`,
       ''
     );
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F5F2EB]">
-      {quotaExceeded && (
-        <div
-          role="alert"
-          className="relative z-50 border-b border-[#F59E0B]/40 bg-[#111214] px-4 py-2.5 text-center text-xs text-[#F5F2EB] shadow-sm md:text-sm"
-        >
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#F59E0B] underline hover:text-[#FBBF24]"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
-
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] transition-colors duration-200">
       <SiteHeader onRequestQuote={handleRequestGeneralQuote} />
 
       <main>
@@ -146,7 +114,6 @@ function AbayAppContent({ mapsApiKey }: AbayAppProps) {
         />
 
         <EmergencyAndContactSection
-          mapsApiKey={mapsApiKey}
           quotePreset={quotePreset}
           onEmergencyDispatch={handleEmergencyAction}
           onRequestQuoteFocus={scrollToQuoteForm}

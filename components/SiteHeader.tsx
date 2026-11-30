@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Globe, Menu, X } from 'lucide-react';
-import { LOCALE_OPTIONS, type Locale } from '@/lib/i18n';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/context';
+import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 import tiratLogoMark from '../public/assets/tirat-logo-mark.png';
 
 interface SiteHeaderProps {
@@ -15,7 +16,7 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { locale, setLocale, t } = useLanguage();
+  const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const navCopy = t.contractor.nav;
@@ -44,8 +45,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0A0B]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md transition-colors duration-200">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-10">
         {/* Brand Logo & Wordmark */}
         {isHome ? (
           <a
@@ -56,7 +57,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] sm:gap-3"
+            className="group flex min-w-0 sm:shrink-0 items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] sm:gap-3"
           >
             <Image
               src={tiratLogoMark}
@@ -64,9 +65,9 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               priority
               referrerPolicy="no-referrer"
               data-testid="navbar-logo-img"
-              className="h-8 w-auto shrink-0 object-contain mix-blend-lighten sm:h-9 lg:h-10"
+              className="logo-mark-blend h-7 w-auto shrink-0 object-contain sm:h-9 lg:h-10"
             />
-            <span className="text-sm font-bold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-[#F59E0B] sm:text-base lg:text-lg whitespace-nowrap">
+            <span className="truncate text-[13px] font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)] sm:text-base lg:text-lg whitespace-nowrap">
               ጥራት ፕላምቢንግ
             </span>
           </a>
@@ -75,7 +76,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
             href="/"
             data-testid="navbar-logo-link"
             aria-label="ጥራት ፕላምቢንግ"
-            className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] sm:gap-3"
+            className="group flex min-w-0 sm:shrink-0 items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] sm:gap-3"
           >
             <Image
               src={tiratLogoMark}
@@ -83,9 +84,9 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               priority
               referrerPolicy="no-referrer"
               data-testid="navbar-logo-img"
-              className="h-8 w-auto shrink-0 object-contain mix-blend-lighten sm:h-9 lg:h-10"
+              className="logo-mark-blend h-7 w-auto shrink-0 object-contain sm:h-9 lg:h-10"
             />
-            <span className="text-sm font-bold tracking-tight text-[#F8FAFC] transition-colors group-hover:text-[#F59E0B] sm:text-base lg:text-lg whitespace-nowrap">
+            <span className="truncate text-[13px] font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-amber)] sm:text-base lg:text-lg whitespace-nowrap">
               ጥራት ፕላምቢንግ
             </span>
           </Link>
@@ -94,7 +95,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
         {/* Desktop Single-Line Navigation */}
         <nav
           aria-label={navCopy.navAriaLabel}
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#A1A8B3]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[var(--text-muted)]"
         >
           {navLinks.map((link) => {
             const activeRoute = link.isRoute && pathname === link.href;
@@ -112,8 +113,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
                   }}
                   className={`inline-flex shrink-0 items-center rounded-md border px-3 py-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] ${
                     activeRoute
-                      ? 'border-[#D4AF37] bg-[rgba(212,175,55,0.18)] text-[#F5D77F] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
-                      : 'border-[rgba(212,175,55,0.35)] bg-[rgba(212,175,55,0.08)] text-[#F5E6B3] hover:border-[#D4AF37] hover:bg-[rgba(212,175,55,0.16)] hover:text-[#F5D77F] hover:shadow-[0_0_14px_rgba(212,175,55,0.22)]'
+                      ? 'border-[#D4AF37] bg-[rgba(212,175,55,0.18)] text-[var(--accent-gold)] shadow-[0_0_16px_rgba(212,175,55,0.22)]'
+                      : 'border-[rgba(212,175,55,0.4)] bg-[rgba(212,175,55,0.1)] text-[var(--accent-gold)] hover:border-[#D4AF37] hover:bg-[rgba(212,175,55,0.18)]'
                   }`}
                 >
                   {link.label}
@@ -125,7 +126,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[#F8FAFC] hover:underline hover:decoration-[#D4AF37] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+                className="whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[var(--text-primary)] hover:underline hover:decoration-[#D4AF37] hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
               >
                 {link.label}
               </Link>
@@ -133,57 +134,11 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Right Controls: Language Switcher + Primary Quote CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5 shrink-0 sm:gap-3">
-          {/* Desktop / Tablet 4-Language Switcher */}
-          <div
-            role="group"
-            aria-label={navCopy.languageLabel}
-            className="hidden md:inline-flex items-center rounded-xl border border-white/[0.1] bg-[#111214] p-1"
-          >
-            {LOCALE_OPTIONS.map((opt) => {
-              const active = locale === opt.code;
-              return (
-                <button
-                  key={opt.code}
-                  type="button"
-                  data-testid={`lang-btn-${opt.code}`}
-                  title={opt.nativeName}
-                  aria-label={opt.nativeName}
-                  aria-pressed={active}
-                  onClick={() => setLocale(opt.code)}
-                  className={`min-h-[32px] rounded-lg px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-[#F59E0B] text-[#0A0A0B]'
-                      : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
-                  }`}
-                >
-                  {opt.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Mobile Compact Language Selector */}
-          <div className="relative flex items-center md:hidden">
-            <Globe
-              className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#F59E0B]"
-              aria-hidden="true"
-            />
-            <select
-              aria-label={navCopy.languageLabel}
-              data-testid="mobile-lang-select"
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="min-h-[40px] appearance-none rounded-xl border border-white/[0.12] bg-[#111214] py-1.5 pl-7 pr-2.5 text-xs font-bold text-[#F5F2EB] focus:border-[#F59E0B] focus:outline-none"
-            >
-              {LOCALE_OPTIONS.map((opt) => (
-                <option key={opt.code} value={opt.code}>
-                  {opt.shortLabel}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Right Controls: Theme Toggle + Language Switcher + Primary Quote CTA + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 shrink-0 sm:gap-2.5">
+          <ThemeToggle />
+          <LanguageSwitcher variant="desktop" />
+          <LanguageSwitcher variant="mobile-bar" />
 
           {/* Primary Quote CTA */}
           <button
@@ -201,7 +156,7 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? navCopy.closeMenu : navCopy.openMenu}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-white/[0.12] bg-[#111214] text-[#F5F2EB] lg:hidden hover:border-[#F59E0B]/60 hover:bg-[#16181D]"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-body)] lg:hidden hover:border-[#F59E0B]/60 hover:bg-[var(--bg-card-hover)]"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -216,28 +171,10 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
       {mobileMenuOpen && (
         <nav
           aria-label={navCopy.mobileNavAriaLabel}
-          className="border-t border-white/[0.08] bg-[#111214] px-4 py-3 lg:hidden"
+          className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            <div className="mb-2 grid grid-cols-4 gap-1.5 rounded-xl border border-white/[0.08] bg-[#0A0A0B] p-1 md:hidden">
-              {LOCALE_OPTIONS.map((opt) => {
-                const active = locale === opt.code;
-                return (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    onClick={() => setLocale(opt.code)}
-                    className={`min-h-[34px] rounded-lg px-2 py-1 text-xs font-bold transition-colors ${
-                      active
-                        ? 'bg-[#F59E0B] text-[#0A0A0B]'
-                        : 'text-[#A1A8B3] hover:text-[#F8FAFC]'
-                    }`}
-                  >
-                    {opt.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
+            <LanguageSwitcher variant="mobile-drawer" />
 
             {navLinks.map((link) => {
               const activeRoute = link.isRoute && pathname === link.href;
@@ -256,8 +193,8 @@ export default function SiteHeader({ onRequestQuote }: SiteHeaderProps) {
                   }}
                   className={`flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium ${
                     activeRoute
-                      ? 'bg-[#F59E0B]/15 text-[#F59E0B]'
-                      : 'text-[#A1A8B3] hover:bg-[#16181D] hover:text-[#F8FAFC]'
+                      ? 'bg-[#F59E0B]/15 text-[var(--accent-amber)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {link.label}

@@ -376,12 +376,54 @@ export const am: TranslationDictionary = {
       quoteSubjectPrefix: 'ነጻ ዋጋ',
       realEstateInquiryOption: 'የሪል እስቴት የቧንቧ ፕሮጀክት',
     },
+    testimonials: {
+      eyebrow: 'የደንበኞች እምነት',
+      headline: 'የደንበኞች ምስክርነት',
+      subcopy:
+        'በአዲስ አበባ በኮንስትራክሽን እና በቋሚ የህንጻ ጥገና ከምንደግፋቸው ደንበኞች የተሰጡ አስተያየቶች።',
+      items: [
+        {
+          id: 'TST-01',
+          quote:
+            'Tirat Plumbing ሙሉ የPP-R መስመር እና የፍሳሽ ዝርጋታችንን በተያዘለት ጊዜ አጠናቆ የ16 Bar የግፊት ፍተሻን ያለ ምንም ችግር አልፏል።',
+          clientRole: 'የፕሮጀክት መሐንዲስ · G+12 መኖሪያ ህንጻ',
+          projectType: 'አዲስ ግንባታ',
+          location: 'ቦሌ መድኃኔዓለም፣ አዲስ አበባ',
+        },
+        {
+          id: 'TST-02',
+          quote:
+            'የሚመድቡልን የጥገና ባለሙያዎች የውሃ ማሞቂያ፣ Booster Pump እና የመታጠቢያ መስመሮቻችን ያለ መቆራረጥ እንዲሰሩ በትጋት ይከታተላሉ።',
+          clientRole: 'የኦፕሬሽን ኃላፊ · ሆቴል እና እንግዳ ማረፊያ',
+          projectType: 'የህንጻ Maintenance',
+          location: 'ካዛንቺስ፣ አዲስ አበባ',
+        },
+        {
+          id: 'TST-03',
+          quote:
+            'ንጹህ የCopper ማኒፎልድ አሰራር፣ ግልጽ የተዘረዘረ ዋጋ እና የተሰሩ ሴራሚኮችን ሳይጎዱ በጥራት የተፈጸመ ርክክብ አግኝተናል።',
+          clientRole: 'የግንባታ አስተባባሪ · የቪላ መንደር',
+          projectType: 'የሪል እስቴት ቧንቧ',
+          location: 'CMC፣ አዲስ አበባ',
+        },
+        {
+          id: 'TST-04',
+          quote:
+            'ሌሊት ላይ ዋና የመስመር ቫልቭ ሲበላሽ የ24/7 Emergency ቡድናቸው በፍጥነት ደርሶ ፍሳሹን በማቆም የውሃ ግፊቱን መልሶ አስተካክሏል።',
+          clientRole: 'የፋሲሊቲ ተቆጣጣሪ · የአፓርታማ ህንጻ',
+          projectType: 'አስቸኳይ እና ጥገና',
+          location: 'አያት፣ አዲስ አበባ',
+        },
+      ],
+    },
     footer: {
       summary:
         'ጥራት ፕላምቢንግ (Tirat Plumbing) በአዲስ አበባ አስተማማኝ የቧንቧ ጥገና፣ ዝርጋታ እና የሪል እስቴት ኮንትራክቲንግ ይሰጣል።',
       hoursLabel: 'ሰዓት',
       contactHeading: 'አድራሻ',
       navigationHeading: 'ማውጫ',
+      socialHeading: 'ያግኙን / ይከተሉን',
+      socialSubcopy: 'ለፈጣን የዋጋ ግምት እና አስቸኳይ እርዳታ በቀጥታ ያግኙን።',
     },
   },
   preFooterCta: {
@@ -783,7 +825,7 @@ export const am: TranslationDictionary = {
     phoneInputLabel: 'ስልክ ቁጥር',
     phoneInputPlaceholder: '0912453752',
     subjectLabel: 'ርዕስ',
-    subjectPlaceholder: 'ለምሳሌ፡ Booster Pump ወይም PPR',
+    subjectPlaceholder: 'ለምሳሌ፡ የአዲስ ህንጻ ሙሉ የቧንቧ ሥራ ወይም የእድሳት ቧንቧ ሥራ',
     messageLabel: 'መልእክት',
     messagePlaceholder: 'የሚፈልጉትን በአጭሩ ይጻፉ...',
     sendBtn: 'መልእክት ላክ',
@@ -851,6 +893,49 @@ export const am: TranslationDictionary = {
       },
     ],
   },
+  insights: {
+    eyebrow: 'የባለሙያ የቧንቧ ምክሮች (Expert Plumbing Insights)',
+    heading: 'ስለ ውሃ መስመር ጥገና እና የቧንቧ ዕቃዎች አጠባበቅ ጽሑፎች እና ምክሮች',
+    description:
+      'በአዲስ አበባ ለሚገኙ ቤቶችና ህንጻዎች ስለ PPR፣ PVC እና Copper ቧንቧ ምርጫ፣ የተደበቀ የውሃ ፍሳሽ መለየት እና የBooster Pump እንክብካቤ ከጥራት ፕላምቢንግ ባለሙያዎች የተዘጋጁ ተግባራዊ መመሪያዎች።',
+    filterAriaLabel: 'የቧንቧ ምክሮችን በርዕስ ይምረጡ',
+    filters: {
+      all: 'ሁሉም መመሪያዎች',
+      materials: 'የቧንቧ ዕቃዎች',
+      leaks: 'የፍሳሽ መከላከል',
+      pumps: 'ፓምፕ እና ታንከር',
+    },
+    checklistEyebrow: 'ቅድመ-ጥንቃቄ የውሃ ሲስተም ጥገና',
+    checklistHeading: 'ከባድ ብልሽትን የሚከላከሉ 4 ዋና የጥገና ምክሮች',
+    checklistItems: [
+      {
+        id: 'TIP-01',
+        frequency: 'በየ6 ወሩ',
+        title: 'የውሃ ታንከር ማጽዳት እና Float Valve መፈተሽ',
+        tip: 'ቆሻሻ ወደ መታጠቢያ ቤት Mixers እና ሻወር ጭንቅላቶች ገብቶ እንዳይደፍን የጣሪያና የመሬት ውስጥ ታንከሮችን በዓመት ሁለት ጊዜ ያጽዱ፣ Float Valve መስራቱንም ያረጋግጡ።',
+      },
+      {
+        id: 'TIP-02',
+        frequency: 'በየወሩ',
+        title: 'በውሃ ቆጣሪ የተደበቀ ፍሳሽ መፈተሽ',
+        tip: 'ሁሉንም የቤት ቧንቧዎች ለ15 ደቂቃ ይዝጉ፤ የውሃ ቆጣሪው አሁንም እየዞረ ከሆነ እርጥበት ግድግዳውን ከማበላሸቱ በፊት Leak Detection ባለሙያ ይጥሩ።',
+      },
+      {
+        id: 'TIP-03',
+        frequency: 'በየ3 ወሩ',
+        title: 'የBooster Pump Dry-Run Protection እና Check Valve',
+        tip: 'ውሃ ሲቋረጥ Dry-Run Protection ፓምፑን በጊዜ እንደሚያቆመው ያረጋግጡ፤ ውሃ ወደ ኋላ እንዳይመለስም የብራስ Check Valve አሰራርን ይፈትሹ።',
+      },
+      {
+        id: 'TIP-04',
+        frequency: 'በየ6 ወሩ',
+        title: 'ዋና Ball Valve እና Angle Valve መንከባከብ',
+        tip: 'በድንገተኛ የቧንቧ መፈንዳት ጊዜ እንዳይጨናነቁ በሲንክ ስር ያሉ Angle Valve እና ዋናውን Ball Valve በየ6 ወሩ አንዴ በመዝጋትና በመክፈት ያለማምዱ።',
+      },
+    ],
+    consultCtaBtn: 'የባለሙያ ፍተሻ ቀጠሮ ይጠይቁ',
+    footerLink: 'የባለሙያ ምክሮች',
+  },
   footer: {
     bookingLink: 'ቀጠሮ (Booking)',
     faqLink: 'ጥያቄዎች (FAQ)',
@@ -894,7 +979,8 @@ export const am: TranslationDictionary = {
       phoneLabel: 'ስልክ ቁጥር',
       phonePlaceholder: '0912453752',
       notesLabel: 'ማስታወሻ (አማራጭ)',
-      notesPlaceholder: 'ለምሳሌ የፎቅ ብዛት፣ Booster Pump ወይም ሰዓት',
+      notesPlaceholder:
+        'ለምሳሌ፡ የሥራ ሰዓት፣ የህንጻ ብዛት ወይም ልዩ የጥገና ፍላጎት ይጻፉ',
       submitBtn: 'ጥያቄ ላክ',
       submittingBtn: 'በመላክ ላይ...',
       telegramBtn: 'Telegram',

@@ -20,13 +20,13 @@ export default function FaqAccordionSection() {
       id="faq"
       data-testid="faq-section"
       aria-labelledby="faq-heading"
-      className="overflow-x-clip border-b border-[rgba(212,175,55,0.22)] bg-[#0E1217] py-20 lg:py-24"
+      className="overflow-x-clip border-b border-white/[0.08] bg-[#0C0E12] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Editorial Intro & Direct Emergency Callout */}
           <ScrollReveal variant="fade-left" className="lg:col-span-4">
-            <p className="text-xs font-semibold tracking-[0.06em] text-[#D4AF37]">
+            <p className="text-xs font-semibold tracking-[0.08em] text-[#D4AF37] uppercase">
               {t.faq.eyebrow}
             </p>
             <h2
@@ -35,13 +35,13 @@ export default function FaqAccordionSection() {
             >
               {t.faq.heading}
             </h2>
-            <p className="mt-4 text-sm leading-[1.8] text-[#A1A8B3]">
+            <p className="mt-4 text-sm leading-[1.75] text-[#A1A8B3]">
               {t.faq.description}
             </p>
 
-            <div className="mt-8 rounded-2xl border border-[rgba(212,175,55,0.28)] bg-[#161B22] p-6">
+            <div className="mt-8 rounded-2xl border border-[#D4AF37]/30 bg-[#111214] p-6">
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[rgba(212,175,55,0.3)] bg-[#0B0D10] text-[#D4AF37]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#0A0A0B] text-[#D4AF37]">
                   <PhoneCall className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
@@ -54,7 +54,7 @@ export default function FaqAccordionSection() {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#2A2416] pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-4">
                 <a
                   href={COMPANY_INFO.phoneHref}
                   className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[#D4AF37] px-4 py-2 font-mono text-xs font-bold tabular-nums text-[#0B0D10] transition-colors hover:bg-[#E5C158]"
@@ -62,14 +62,8 @@ export default function FaqAccordionSection() {
                   {COMPANY_INFO.phoneDisplay}
                 </a>
                 <a
-                  href="#booking"
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[rgba(212,175,55,0.35)] bg-[#0B0D10] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
-                >
-                  {t.hero.primaryCta}
-                </a>
-                <a
                   href="#contact-form"
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[rgba(212,175,55,0.22)] bg-[#12161C] px-4 py-2 text-xs font-semibold text-[#A1A8B3] transition-colors hover:border-[#D4AF37] hover:text-[#F8FAFC]"
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#0A0A0B] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
                 >
                   {t.faq.askQuestionBtn}
                 </a>
@@ -90,8 +84,8 @@ export default function FaqAccordionSection() {
                   data-testid={`faq-item-${item.id}`}
                   className={`overflow-hidden rounded-2xl border transition-colors duration-150 ${
                     isOpen
-                      ? 'border-[#D4AF37]/60 bg-[#161B22]'
-                      : 'border-[rgba(212,175,55,0.22)] bg-[#12161C] hover:border-[rgba(212,175,55,0.45)]'
+                      ? 'border-[#D4AF37]/50 bg-[#16181D]'
+                      : 'border-white/[0.08] bg-[#111214] hover:border-[#D4AF37]/40'
                   }`}
                 >
                   <h3>
