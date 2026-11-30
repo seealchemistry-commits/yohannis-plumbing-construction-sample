@@ -833,6 +833,10 @@ export const ti: TranslationDictionary = {
     sendingBtn: 'ኣብ ምስዳድ...',
     genericError: 'ምስዳድ ኣይተኻእለን።',
     networkError: 'ጸገም ኔትዎርክ ኣጋጢሙ።',
+    telegramNotConfiguredError:
+      'ምስዳድ Telegram Bot ኣብ ሰርቨር ገና ኣይተሰናደወን። በጃኹም ብቐጥታ +251 912 453 752 ደውሉ።',
+    telegramDeliveryError:
+      'መልእኽትኹም ናብ Telegram ክስደድ ኣይከኣለን። በጃኹም እንደገና ፈትኑ ወይ +251 912 453 752 ደውሉ።',
   },
   faq: {
     eyebrow: 'ብተደጋጋሚ ዝሕተቱ ሕቶታት (FAQ)',

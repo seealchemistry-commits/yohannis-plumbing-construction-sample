@@ -196,7 +196,8 @@ export async function createBooking(
 }
 
 export async function createContactMessage(
-  input: ContactInput
+  input: ContactInput,
+  overrides?: { id?: string; createdAt?: string }
 ): Promise<ContactRecord> {
   const store = await readStore();
   const record: ContactRecord = {
@@ -206,8 +207,8 @@ export async function createContactMessage(
     serviceType: input.serviceType?.trim() || undefined,
     subject: input.subject.trim(),
     message: input.message.trim(),
-    id: generateReferenceCode('MSG'),
-    createdAt: new Date().toISOString(),
+    id: overrides?.id ?? generateReferenceCode('MSG'),
+    createdAt: overrides?.createdAt ?? new Date().toISOString(),
   };
 
   store.contacts = [record, ...store.contacts];

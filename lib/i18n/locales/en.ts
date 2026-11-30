@@ -838,6 +838,10 @@ export const en: TranslationDictionary = {
     sendingBtn: 'Sending...',
     genericError: 'Unable to send message.',
     networkError: 'Network error. Please try again.',
+    telegramNotConfiguredError:
+      'Telegram bot delivery is not configured on the server yet. Please call +251 912 453 752 directly.',
+    telegramDeliveryError:
+      'Unable to deliver your inquiry to Telegram right now. Please try again or call +251 912 453 752.',
   },
   faq: {
     eyebrow: 'Frequently Asked Questions',

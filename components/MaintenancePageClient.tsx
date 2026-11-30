@@ -9,7 +9,7 @@ import {
   Send,
   Wrench,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { COMPANY_INFO } from '@/lib/data/catalog';
 import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
 import {
@@ -128,20 +128,21 @@ function MaintenancePageContent() {
           locale,
         }),
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => ({}))) as {
         contact?: { id: string };
+        telegramDelivered?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
 
-      if (!res.ok || !data.contact) {
+      if (!res.ok || !data.contact || data.telegramDelivered !== true) {
         if (data.fieldErrors) {
           setClientErrors({
             contactName: data.fieldErrors.fullName,
             phone: data.fieldErrors.phone,
           });
         }
-        setClientSubmitError(data.error ?? t.contact.genericError);
+        setClientSubmitError(data.error ?? t.contact.telegramDeliveryError);
         return;
       }
 
@@ -194,20 +195,21 @@ function MaintenancePageContent() {
           locale,
         }),
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => ({}))) as {
         contact?: { id: string };
+        telegramDelivered?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
 
-      if (!res.ok || !data.contact) {
+      if (!res.ok || !data.contact || data.telegramDelivered !== true) {
         if (data.fieldErrors) {
           setTechErrors({
             fullName: data.fieldErrors.fullName,
             phone: data.fieldErrors.phone,
           });
         }
-        setTechSubmitError(data.error ?? t.contact.genericError);
+        setTechSubmitError(data.error ?? t.contact.telegramDeliveryError);
         return;
       }
 
@@ -341,41 +343,57 @@ function MaintenancePageContent() {
                   {clientSubmitError && (
                     <p
                       role="alert"
+                      data-testid="client-maintenance-error"
                       className="rounded-xl border border-red-500/40 bg-red-950/40 px-4 py-3 text-xs text-red-200"
                     >
                       {clientSubmitError}
                     </p>
                   )}
 
-                  {clientRefId && (
-                    <motion.div
-                      role="status"
-                      data-testid="client-maintenance-success"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.24, ease: 'easeOut' }}
-                      className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
-                      />
-                      <div className="flex items-start gap-2.5">
-                        <AnimatedSuccessCheck variant="gold" />
-                        <div>
-                          <p className="font-bold text-[#F8FAFC]">
-                            {copy.clientForm.successTitle} ·{' '}
-                            <span className="font-mono text-[#F5D77F]">
-                              {copy.clientForm.refPrefix}: {clientRefId}
-                            </span>
-                          </p>
-                          <p className="mt-1 text-[#CBD5E1]">
-                            {copy.clientForm.successBody}
-                          </p>
+                  <AnimatePresence mode="wait">
+                    {clientRefId && (
+                      <motion.div
+                        key={clientRefId}
+                        role="status"
+                        data-testid="client-maintenance-success"
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative overflow-hidden rounded-xl border border-[#D4AF37]/55 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.4)] ring-1 ring-inset ring-[#D4AF37]/20"
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent"
+                        />
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{ x: '-100%', opacity: 0 }}
+                          animate={{ x: '130%', opacity: [0, 0.35, 0] }}
+                          transition={{ duration: 0.9, delay: 0.12, ease: 'easeOut' }}
+                          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/15 to-transparent"
+                        />
+                        <div className="relative flex items-center gap-3.5">
+                          <AnimatedSuccessCheck
+                            key={`client-check-${clientRefId}`}
+                            variant="gold"
+                            size="md"
+                          />
+                          <div className="min-w-0">
+                            <p className="font-bold text-[#F8FAFC]">
+                              {copy.clientForm.successTitle} ·{' '}
+                              <span className="font-mono text-[#F5D77F]">
+                                {copy.clientForm.refPrefix}: {clientRefId}
+                              </span>
+                            </p>
+                            <p className="mt-1 text-[#CBD5E1]">
+                              {copy.clientForm.successBody}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
@@ -533,41 +551,57 @@ function MaintenancePageContent() {
                   {techSubmitError && (
                     <p
                       role="alert"
+                      data-testid="technician-apply-error"
                       className="rounded-xl border border-red-500/40 bg-red-950/40 px-4 py-3 text-xs text-red-200"
                     >
                       {techSubmitError}
                     </p>
                   )}
 
-                  {techRefId && (
-                    <motion.div
-                      role="status"
-                      data-testid="technician-apply-success"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.24, ease: 'easeOut' }}
-                      className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
-                      />
-                      <div className="flex items-start gap-2.5">
-                        <AnimatedSuccessCheck variant="gold" />
-                        <div>
-                          <p className="font-bold text-[#F8FAFC]">
-                            {copy.technicianForm.successTitle} ·{' '}
-                            <span className="font-mono text-[#F5D77F]">
-                              {copy.technicianForm.refPrefix}: {techRefId}
-                            </span>
-                          </p>
-                          <p className="mt-1 text-[#CBD5E1]">
-                            {copy.technicianForm.successBody}
-                          </p>
+                  <AnimatePresence mode="wait">
+                    {techRefId && (
+                      <motion.div
+                        key={techRefId}
+                        role="status"
+                        data-testid="technician-apply-success"
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative overflow-hidden rounded-xl border border-[#D4AF37]/55 bg-[#0B0D10] p-4 text-xs text-[#F5F2EB] shadow-[0_14px_32px_-16px_rgba(212,175,55,0.4)] ring-1 ring-inset ring-[#D4AF37]/20"
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent"
+                        />
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{ x: '-100%', opacity: 0 }}
+                          animate={{ x: '130%', opacity: [0, 0.35, 0] }}
+                          transition={{ duration: 0.9, delay: 0.12, ease: 'easeOut' }}
+                          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/15 to-transparent"
+                        />
+                        <div className="relative flex items-center gap-3.5">
+                          <AnimatedSuccessCheck
+                            key={`tech-check-${techRefId}`}
+                            variant="gold"
+                            size="md"
+                          />
+                          <div className="min-w-0">
+                            <p className="font-bold text-[#F8FAFC]">
+                              {copy.technicianForm.successTitle} ·{' '}
+                              <span className="font-mono text-[#F5D77F]">
+                                {copy.technicianForm.refPrefix}: {techRefId}
+                              </span>
+                            </p>
+                            <p className="mt-1 text-[#CBD5E1]">
+                              {copy.technicianForm.successBody}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>

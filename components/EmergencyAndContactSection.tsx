@@ -238,15 +238,16 @@ function QuoteFormInner({
           locale,
         }),
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => ({}))) as {
         contact?: { id: string };
+        telegramDelivered?: boolean;
         error?: string;
         fieldErrors?: Partial<Record<keyof ContactInput, string>>;
       };
 
-      if (!res.ok || !data.contact) {
+      if (!res.ok || !data.contact || data.telegramDelivered !== true) {
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
-        setSubmitError(data.error ?? t.contact.genericError);
+        setSubmitError(data.error ?? t.contact.telegramDeliveryError);
         return;
       }
 
@@ -272,39 +273,55 @@ function QuoteFormInner({
       {submitError && (
         <p
           role="alert"
+          data-testid="quote-error-banner"
           className="rounded-xl border border-red-500/40 bg-red-950/40 px-3.5 py-2.5 text-xs text-red-200"
         >
           {submitError}
         </p>
       )}
 
-      {sentRefId && (
-        <motion.div
-          role="status"
-          data-testid="quote-success-banner"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: 'easeOut' }}
-          className="relative overflow-hidden rounded-xl border border-[#D4AF37]/50 bg-[#0A0A0B] px-4 py-3.5 shadow-[0_14px_32px_-16px_rgba(212,175,55,0.35)] ring-1 ring-inset ring-[#D4AF37]/15"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/75 to-transparent"
-          />
-          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#F5F2EB]">
-            <AnimatedSuccessCheck variant="gold" />
-            <div>
-              <span>
-                {t.contact.successMessagePrefix}{' '}
-                <strong className="font-mono font-bold text-[#F5D77F]">
-                  {sentRefId}
-                </strong>
-                {t.contact.successMessageSuffix}
-              </span>
+      <AnimatePresence mode="wait">
+        {sentRefId && (
+          <motion.div
+            key={sentRefId}
+            role="status"
+            data-testid="quote-success-banner"
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-xl border border-[#D4AF37]/55 bg-[#0A0A0B] px-4 py-4 shadow-[0_14px_32px_-16px_rgba(212,175,55,0.4)] ring-1 ring-inset ring-[#D4AF37]/20"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent"
+            />
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-100%', opacity: 0 }}
+              animate={{ x: '130%', opacity: [0, 0.35, 0] }}
+              transition={{ duration: 0.9, delay: 0.12, ease: 'easeOut' }}
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/15 to-transparent"
+            />
+            <div className="relative flex items-center gap-3.5 text-xs leading-relaxed text-[#F5F2EB]">
+              <AnimatedSuccessCheck
+                key={`quote-check-${sentRefId}`}
+                variant="gold"
+                size="md"
+              />
+              <div className="min-w-0">
+                <span>
+                  {t.contact.successMessagePrefix}{' '}
+                  <strong className="font-mono font-bold text-[#F5D77F]">
+                    {sentRefId}
+                  </strong>
+                  {t.contact.successMessageSuffix}
+                </span>
+              </div>
             </div>
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>

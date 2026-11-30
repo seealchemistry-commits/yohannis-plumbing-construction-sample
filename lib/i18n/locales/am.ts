@@ -832,6 +832,10 @@ export const am: TranslationDictionary = {
     sendingBtn: 'በመላክ ላይ...',
     genericError: 'መልእክቱን መላክ አልተቻለም።',
     networkError: 'የኔትወርክ ችግር አጋጥሟል።',
+    telegramNotConfiguredError:
+      'የTelegram Bot መላኪያ በሰርቨር ላይ ገና አልተዋቀረም። እባክዎ በቀጥታ +251 912 453 752 ይደውሉ።',
+    telegramDeliveryError:
+      'መልእክትዎን ወደ Telegram መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ ወይም +251 912 453 752 ይደውሉ።',
   },
   faq: {
     eyebrow: 'ተደጋግመው የሚጠየቁ ጥያቄዎች (FAQ)',

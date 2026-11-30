@@ -569,6 +569,8 @@ export interface TranslationDictionary {
     sendingBtn: string;
     genericError: string;
     networkError: string;
+    telegramNotConfiguredError: string;
+    telegramDeliveryError: string;
   };
   faq: {
     eyebrow: string;

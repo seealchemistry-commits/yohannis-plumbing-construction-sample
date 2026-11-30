@@ -837,6 +837,10 @@ export const om: TranslationDictionary = {
     sendingBtn: 'Ergamaa jira...',
     genericError: 'Erguun hin danda’amne.',
     networkError: 'Rakkoo neetworkii. Irra deebi’aa yaalaa.',
+    telegramNotConfiguredError:
+      'Ergamaan Telegram Bot sarvarii irratti ammayyuu hin qindeeffamne. Maaloo kallattiin +251 912 453 752 bilbilaa.',
+    telegramDeliveryError:
+      'Ergaan keessan gara Telegram-tti ergamuu hin dandeenye. Irra deebi’aa yaalaa ykn +251 912 453 752 bilbilaa.',
   },
   faq: {
     eyebrow: 'Gaaffilee Yeroo Baay’ee Gaafataman (FAQ)',

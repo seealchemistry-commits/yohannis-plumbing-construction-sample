@@ -98,6 +98,32 @@
       "phone": "0912453752",
       "serviceType": "Hotel / Hospitality · Permanent",
       "subject": "Maintenance Request: Hotel / Hospitality (Bole Medhanialem)",
+      "message": "[Dedicated Maintenance Request]\nFacility: Hotel / Hospitality\nService Model: Permanent\nLocation: Bole Medhanialem\nContact: Dawit Bekele (0912453752)\nNotes: 24/7 hotel shift support.",
+      "inquiryType": "maintenance_client",
+      "maintenanceDetails": {
+        "facilityType": "Hotel / Hospitality",
+        "engagementType": "Permanent",
+        "location": "Bole Medhanialem",
+        "notes": "24/7 hotel shift support."
+      },
+      "id": "MSG-6086189",
+      "createdAt": "2026-11-30T22:40:22.189Z"
+    },
+    {
+      "fullName": "Abebe Kebede",
+      "phone": "0912453752",
+      "serviceType": "Complete Plumbing Work — From Installation to Handover",
+      "subject": "PP-R Riser Installation",
+      "message": "Need complete PP-R manifold quote for G+6 building.",
+      "inquiryType": "contact",
+      "id": "MSG-4009794",
+      "createdAt": "2026-11-30T22:38:14.794Z"
+    },
+    {
+      "fullName": "Dawit Bekele",
+      "phone": "0912453752",
+      "serviceType": "Hotel / Hospitality · Permanent",
+      "subject": "Maintenance Request: Hotel / Hospitality (Bole Medhanialem)",
       "message": "[Dedicated Maintenance Request]\nFacility: Hotel / Hospitality\nService Model: Permanent\nLocation: Bole Medhanialem\nContact: Dawit Bekele (0912453752)\nNotes: 24/7 hotel shift plumbing & pump check",
       "inquiryType": "maintenance_client",
       "maintenanceDetails": {
