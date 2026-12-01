@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  AlertCircle,
   ArrowLeft,
   Building2,
+  CheckCircle2,
   Send,
   Wrench,
 } from 'lucide-react';
@@ -15,9 +17,12 @@ import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
 import {
   formatClientMaintenanceSummary,
   formatTechnicianApplicationSummary,
+  getClientMaintenanceFieldVisualState,
+  getTechnicianFieldVisualState,
   validateClientMaintenanceInput,
   validateTechnicianApplicationInput,
   type ClientMaintenanceFormInput,
+  type MaintenanceFieldStatus,
   type TechnicianApplicationInput,
 } from '@/lib/maintenance/forms';
 import tiratLogoMark from '../public/assets/tirat-logo-mark.png';
@@ -50,6 +55,9 @@ function MaintenancePageContent() {
   const [clientErrors, setClientErrors] = useState<
     Partial<Record<keyof ClientMaintenanceFormInput, string>>
   >({});
+  const [clientTouched, setClientTouched] = useState<
+    Partial<Record<'contactName' | 'phone' | 'location' | 'notes', boolean>>
+  >({});
   const [clientSubmitError, setClientSubmitError] = useState<string | null>(null);
   const [clientSubmitting, setClientSubmitting] = useState(false);
   const [clientRefId, setClientRefId] = useState<string | null>(null);
@@ -62,6 +70,9 @@ function MaintenancePageContent() {
   const [techArea, setTechArea] = useState('');
   const [techErrors, setTechErrors] = useState<
     Partial<Record<keyof TechnicianApplicationInput, string>>
+  >({});
+  const [techTouched, setTechTouched] = useState<
+    Partial<Record<'fullName' | 'phone' | 'specialty' | 'area', boolean>>
   >({});
   const [techSubmitError, setTechSubmitError] = useState<string | null>(null);
   const [techSubmitting, setTechSubmitting] = useState(false);
@@ -87,6 +98,80 @@ function MaintenancePageContent() {
     area: techArea,
   };
 
+  const markClientTouched = (
+    field: 'contactName' | 'phone' | 'location' | 'notes'
+  ) => {
+    setClientTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  };
+
+  const clearClientServerError = (field: keyof ClientMaintenanceFormInput) => {
+    setClientErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const markTechTouched = (
+    field: 'fullName' | 'phone' | 'specialty' | 'area'
+  ) => {
+    setTechTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  };
+
+  const clearTechServerError = (field: keyof TechnicianApplicationInput) => {
+    setTechErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const clientNameVisual = getClientMaintenanceFieldVisualState(
+    'contactName',
+    contactName,
+    t,
+    { touched: clientTouched.contactName, serverError: clientErrors.contactName }
+  );
+  const clientPhoneVisual = getClientMaintenanceFieldVisualState(
+    'phone',
+    clientPhone,
+    t,
+    { touched: clientTouched.phone, serverError: clientErrors.phone }
+  );
+  const clientLocationVisual = getClientMaintenanceFieldVisualState(
+    'location',
+    location,
+    t,
+    { touched: clientTouched.location, serverError: clientErrors.location }
+  );
+  const clientNotesVisual = getClientMaintenanceFieldVisualState(
+    'notes',
+    notes,
+    t,
+    { touched: clientTouched.notes, serverError: clientErrors.notes }
+  );
+
+  const techNameVisual = getTechnicianFieldVisualState('fullName', techName, t, {
+    touched: techTouched.fullName,
+    serverError: techErrors.fullName,
+  });
+  const techPhoneVisual = getTechnicianFieldVisualState('phone', techPhone, t, {
+    touched: techTouched.phone,
+    serverError: techErrors.phone,
+  });
+  const techSpecialtyVisual = getTechnicianFieldVisualState(
+    'specialty',
+    techSpecialty,
+    t,
+    { touched: techTouched.specialty, serverError: techErrors.specialty }
+  );
+  const techAreaVisual = getTechnicianFieldVisualState('area', techArea, t, {
+    touched: techTouched.area,
+    serverError: techErrors.area,
+  });
+
   const handleClientSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setClientSubmitError(null);
@@ -94,6 +179,12 @@ function MaintenancePageContent() {
 
     const validation = validateClientMaintenanceInput(currentClientInput, t);
     if (!validation.valid) {
+      setClientTouched({
+        contactName: true,
+        phone: true,
+        location: true,
+        notes: true,
+      });
       setClientErrors(validation.errors);
       return;
     }
@@ -147,6 +238,8 @@ function MaintenancePageContent() {
       }
 
       setClientRefId(data.contact.id);
+      setClientTouched({});
+      setClientErrors({});
       setLocation('');
       setContactName('');
       setClientPhone('');
@@ -165,6 +258,12 @@ function MaintenancePageContent() {
 
     const validation = validateTechnicianApplicationInput(currentTechInput, t);
     if (!validation.valid) {
+      setTechTouched({
+        fullName: true,
+        phone: true,
+        specialty: true,
+        area: true,
+      });
       setTechErrors(validation.errors);
       return;
     }
@@ -214,6 +313,8 @@ function MaintenancePageContent() {
       }
 
       setTechRefId(data.contact.id);
+      setTechTouched({});
+      setTechErrors({});
       setTechName('');
       setTechSpecialty('');
       setTechPhone('');
@@ -225,8 +326,22 @@ function MaintenancePageContent() {
     }
   };
 
+  const getValidationFieldClasses = (status: MaintenanceFieldStatus): string => {
+    switch (status) {
+      case 'valid':
+        return 'border-emerald-500/60 bg-emerald-950/20 hover:border-emerald-500/75 focus:border-emerald-400 focus:bg-emerald-950/25 focus:ring-2 focus:ring-emerald-400/20';
+      case 'invalid':
+        return 'border-red-500/75 bg-red-950/15 hover:border-red-400 focus:border-red-400 focus:bg-red-950/20 focus:ring-2 focus:ring-red-400/20';
+      default:
+        return 'border-white/[0.12] bg-[#0B0D11] hover:border-white/[0.22] focus:border-[#D4AF37] focus:bg-[#0D1016] focus:ring-2 focus:ring-[#D4AF37]/20 focus:shadow-[0_0_18px_rgba(212,175,55,0.12)]';
+    }
+  };
+
   const fieldClassName =
     'mt-2 min-h-[46px] w-full rounded-xl border border-white/[0.12] bg-[#0B0D11] px-3.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-150 hover:border-white/[0.22] focus:border-[#D4AF37] focus:bg-[#0D1016] focus:ring-2 focus:ring-[#D4AF37]/20 focus:shadow-[0_0_18px_rgba(212,175,55,0.12)] focus:outline-none';
+
+  const validatedInputBaseClass =
+    'min-h-[46px] w-full rounded-xl border py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-200 focus:outline-none';
 
   return (
     <div className="min-h-screen bg-[#0B0D10] text-[#F5F2EB]">
@@ -447,17 +562,52 @@ function MaintenancePageContent() {
                       >
                         {copy.clientForm.contactNameLabel}
                       </label>
-                      <input
-                        id="client-contact-name"
-                        type="text"
-                        value={contactName}
-                        onChange={(e) => setContactName(e.target.value)}
-                        placeholder={copy.clientForm.contactNamePlaceholder}
-                        className={fieldClassName}
-                      />
-                      {clientErrors.contactName && (
-                        <p className="mt-1.5 text-xs text-red-400">
-                          {clientErrors.contactName}
+                      <div className="relative mt-2">
+                        <input
+                          id="client-contact-name"
+                          type="text"
+                          value={contactName}
+                          data-validation-state={clientNameVisual.status}
+                          aria-invalid={clientNameVisual.status === 'invalid'}
+                          aria-describedby={
+                            clientNameVisual.error
+                              ? 'client-contact-name-error'
+                              : undefined
+                          }
+                          onChange={(e) => {
+                            setContactName(e.target.value);
+                            clearClientServerError('contactName');
+                            if (e.target.value.length > 0) {
+                              markClientTouched('contactName');
+                            }
+                          }}
+                          onBlur={() => markClientTouched('contactName')}
+                          placeholder={copy.clientForm.contactNamePlaceholder}
+                          className={`${validatedInputBaseClass} ${getValidationFieldClasses(
+                            clientNameVisual.status
+                          )}`}
+                        />
+                        {clientNameVisual.status === 'valid' && (
+                          <CheckCircle2
+                            data-testid="client-contact-name-valid-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {clientNameVisual.status === 'invalid' && (
+                          <AlertCircle
+                            data-testid="client-contact-name-error-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      {clientNameVisual.error && (
+                        <p
+                          id="client-contact-name-error"
+                          className="mt-1.5 text-xs text-red-400"
+                        >
+                          {clientNameVisual.error}
                         </p>
                       )}
                     </div>
@@ -469,17 +619,52 @@ function MaintenancePageContent() {
                       >
                         {copy.clientForm.phoneLabel}
                       </label>
-                      <input
-                        id="client-phone"
-                        type="tel"
-                        value={clientPhone}
-                        onChange={(e) => setClientPhone(e.target.value)}
-                        placeholder={copy.clientForm.phonePlaceholder}
-                        className={`${fieldClassName} font-mono`}
-                      />
-                      {clientErrors.phone && (
-                        <p className="mt-1.5 text-xs text-red-400">
-                          {clientErrors.phone}
+                      <div className="relative mt-2">
+                        <input
+                          id="client-phone"
+                          type="tel"
+                          value={clientPhone}
+                          data-validation-state={clientPhoneVisual.status}
+                          aria-invalid={clientPhoneVisual.status === 'invalid'}
+                          aria-describedby={
+                            clientPhoneVisual.error
+                              ? 'client-phone-error'
+                              : undefined
+                          }
+                          onChange={(e) => {
+                            setClientPhone(e.target.value);
+                            clearClientServerError('phone');
+                            if (e.target.value.length > 0) {
+                              markClientTouched('phone');
+                            }
+                          }}
+                          onBlur={() => markClientTouched('phone')}
+                          placeholder={copy.clientForm.phonePlaceholder}
+                          className={`${validatedInputBaseClass} font-mono ${getValidationFieldClasses(
+                            clientPhoneVisual.status
+                          )}`}
+                        />
+                        {clientPhoneVisual.status === 'valid' && (
+                          <CheckCircle2
+                            data-testid="client-phone-valid-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {clientPhoneVisual.status === 'invalid' && (
+                          <AlertCircle
+                            data-testid="client-phone-error-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      {clientPhoneVisual.error && (
+                        <p
+                          id="client-phone-error"
+                          className="mt-1.5 text-xs text-red-400"
+                        >
+                          {clientPhoneVisual.error}
                         </p>
                       )}
                     </div>
@@ -492,17 +677,52 @@ function MaintenancePageContent() {
                     >
                       {copy.clientForm.locationLabel}
                     </label>
-                    <input
-                      id="client-location"
-                      type="text"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      placeholder={copy.clientForm.locationPlaceholder}
-                      className={fieldClassName}
-                    />
-                    {clientErrors.location && (
-                      <p className="mt-1.5 text-xs text-red-400">
-                        {clientErrors.location}
+                    <div className="relative mt-2">
+                      <input
+                        id="client-location"
+                        type="text"
+                        value={location}
+                        data-validation-state={clientLocationVisual.status}
+                        aria-invalid={clientLocationVisual.status === 'invalid'}
+                        aria-describedby={
+                          clientLocationVisual.error
+                            ? 'client-location-error'
+                            : undefined
+                        }
+                        onChange={(e) => {
+                          setLocation(e.target.value);
+                          clearClientServerError('location');
+                          if (e.target.value.length > 0) {
+                            markClientTouched('location');
+                          }
+                        }}
+                        onBlur={() => markClientTouched('location')}
+                        placeholder={copy.clientForm.locationPlaceholder}
+                        className={`${validatedInputBaseClass} ${getValidationFieldClasses(
+                          clientLocationVisual.status
+                        )}`}
+                      />
+                      {clientLocationVisual.status === 'valid' && (
+                        <CheckCircle2
+                          data-testid="client-location-valid-icon"
+                          className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {clientLocationVisual.status === 'invalid' && (
+                        <AlertCircle
+                          data-testid="client-location-error-icon"
+                          className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                    {clientLocationVisual.error && (
+                      <p
+                        id="client-location-error"
+                        className="mt-1.5 text-xs text-red-400"
+                      >
+                        {clientLocationVisual.error}
                       </p>
                     )}
                   </div>
@@ -514,14 +734,33 @@ function MaintenancePageContent() {
                     >
                       {copy.clientForm.notesLabel}
                     </label>
-                    <textarea
-                      id="client-notes"
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder={copy.clientForm.notesPlaceholder}
-                      className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#0B0D11] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-150 hover:border-white/[0.22] focus:border-[#D4AF37] focus:bg-[#0D1016] focus:ring-2 focus:ring-[#D4AF37]/20 focus:shadow-[0_0_18px_rgba(212,175,55,0.12)] focus:outline-none"
-                    />
+                    <div className="relative mt-2">
+                      <textarea
+                        id="client-notes"
+                        rows={3}
+                        value={notes}
+                        data-validation-state={clientNotesVisual.status}
+                        onChange={(e) => {
+                          setNotes(e.target.value);
+                          clearClientServerError('notes');
+                          if (e.target.value.length > 0) {
+                            markClientTouched('notes');
+                          }
+                        }}
+                        onBlur={() => markClientTouched('notes')}
+                        placeholder={copy.clientForm.notesPlaceholder}
+                        className={`w-full rounded-xl border py-2.5 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-all duration-200 focus:outline-none ${getValidationFieldClasses(
+                          clientNotesVisual.status
+                        )}`}
+                      />
+                      {clientNotesVisual.status === 'valid' && (
+                        <CheckCircle2
+                          data-testid="client-notes-valid-icon"
+                          className="pointer-events-none absolute top-3.5 right-3 h-4 w-4 text-emerald-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
                   </div>
 
                   <div className="border-t border-white/[0.08] pt-5">
@@ -611,17 +850,52 @@ function MaintenancePageContent() {
                       >
                         {copy.technicianForm.fullNameLabel}
                       </label>
-                      <input
-                        id="tech-full-name"
-                        type="text"
-                        value={techName}
-                        onChange={(e) => setTechName(e.target.value)}
-                        placeholder={copy.technicianForm.fullNamePlaceholder}
-                        className={fieldClassName}
-                      />
-                      {techErrors.fullName && (
-                        <p className="mt-1.5 text-xs text-red-400">
-                          {techErrors.fullName}
+                      <div className="relative mt-2">
+                        <input
+                          id="tech-full-name"
+                          type="text"
+                          value={techName}
+                          data-validation-state={techNameVisual.status}
+                          aria-invalid={techNameVisual.status === 'invalid'}
+                          aria-describedby={
+                            techNameVisual.error
+                              ? 'tech-full-name-error'
+                              : undefined
+                          }
+                          onChange={(e) => {
+                            setTechName(e.target.value);
+                            clearTechServerError('fullName');
+                            if (e.target.value.length > 0) {
+                              markTechTouched('fullName');
+                            }
+                          }}
+                          onBlur={() => markTechTouched('fullName')}
+                          placeholder={copy.technicianForm.fullNamePlaceholder}
+                          className={`${validatedInputBaseClass} ${getValidationFieldClasses(
+                            techNameVisual.status
+                          )}`}
+                        />
+                        {techNameVisual.status === 'valid' && (
+                          <CheckCircle2
+                            data-testid="tech-full-name-valid-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {techNameVisual.status === 'invalid' && (
+                          <AlertCircle
+                            data-testid="tech-full-name-error-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      {techNameVisual.error && (
+                        <p
+                          id="tech-full-name-error"
+                          className="mt-1.5 text-xs text-red-400"
+                        >
+                          {techNameVisual.error}
                         </p>
                       )}
                     </div>
@@ -633,17 +907,50 @@ function MaintenancePageContent() {
                       >
                         {copy.technicianForm.phoneLabel}
                       </label>
-                      <input
-                        id="tech-phone"
-                        type="tel"
-                        value={techPhone}
-                        onChange={(e) => setTechPhone(e.target.value)}
-                        placeholder={copy.technicianForm.phonePlaceholder}
-                        className={`${fieldClassName} font-mono`}
-                      />
-                      {techErrors.phone && (
-                        <p className="mt-1.5 text-xs text-red-400">
-                          {techErrors.phone}
+                      <div className="relative mt-2">
+                        <input
+                          id="tech-phone"
+                          type="tel"
+                          value={techPhone}
+                          data-validation-state={techPhoneVisual.status}
+                          aria-invalid={techPhoneVisual.status === 'invalid'}
+                          aria-describedby={
+                            techPhoneVisual.error ? 'tech-phone-error' : undefined
+                          }
+                          onChange={(e) => {
+                            setTechPhone(e.target.value);
+                            clearTechServerError('phone');
+                            if (e.target.value.length > 0) {
+                              markTechTouched('phone');
+                            }
+                          }}
+                          onBlur={() => markTechTouched('phone')}
+                          placeholder={copy.technicianForm.phonePlaceholder}
+                          className={`${validatedInputBaseClass} font-mono ${getValidationFieldClasses(
+                            techPhoneVisual.status
+                          )}`}
+                        />
+                        {techPhoneVisual.status === 'valid' && (
+                          <CheckCircle2
+                            data-testid="tech-phone-valid-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {techPhoneVisual.status === 'invalid' && (
+                          <AlertCircle
+                            data-testid="tech-phone-error-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      {techPhoneVisual.error && (
+                        <p
+                          id="tech-phone-error"
+                          className="mt-1.5 text-xs text-red-400"
+                        >
+                          {techPhoneVisual.error}
                         </p>
                       )}
                     </div>
@@ -678,17 +985,52 @@ function MaintenancePageContent() {
                       >
                         {copy.technicianForm.specialtyLabel}
                       </label>
-                      <input
-                        id="tech-specialty"
-                        type="text"
-                        value={techSpecialty}
-                        onChange={(e) => setTechSpecialty(e.target.value)}
-                        placeholder={copy.technicianForm.specialtyPlaceholder}
-                        className={fieldClassName}
-                      />
-                      {techErrors.specialty && (
-                        <p className="mt-1.5 text-xs text-red-400">
-                          {techErrors.specialty}
+                      <div className="relative mt-2">
+                        <input
+                          id="tech-specialty"
+                          type="text"
+                          value={techSpecialty}
+                          data-validation-state={techSpecialtyVisual.status}
+                          aria-invalid={techSpecialtyVisual.status === 'invalid'}
+                          aria-describedby={
+                            techSpecialtyVisual.error
+                              ? 'tech-specialty-error'
+                              : undefined
+                          }
+                          onChange={(e) => {
+                            setTechSpecialty(e.target.value);
+                            clearTechServerError('specialty');
+                            if (e.target.value.length > 0) {
+                              markTechTouched('specialty');
+                            }
+                          }}
+                          onBlur={() => markTechTouched('specialty')}
+                          placeholder={copy.technicianForm.specialtyPlaceholder}
+                          className={`${validatedInputBaseClass} ${getValidationFieldClasses(
+                            techSpecialtyVisual.status
+                          )}`}
+                        />
+                        {techSpecialtyVisual.status === 'valid' && (
+                          <CheckCircle2
+                            data-testid="tech-specialty-valid-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {techSpecialtyVisual.status === 'invalid' && (
+                          <AlertCircle
+                            data-testid="tech-specialty-error-icon"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-red-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      {techSpecialtyVisual.error && (
+                        <p
+                          id="tech-specialty-error"
+                          className="mt-1.5 text-xs text-red-400"
+                        >
+                          {techSpecialtyVisual.error}
                         </p>
                       )}
                     </div>
@@ -701,14 +1043,33 @@ function MaintenancePageContent() {
                     >
                       {copy.technicianForm.areaLabel}
                     </label>
-                    <input
-                      id="tech-area"
-                      type="text"
-                      value={techArea}
-                      onChange={(e) => setTechArea(e.target.value)}
-                      placeholder={copy.technicianForm.areaPlaceholder}
-                      className={fieldClassName}
-                    />
+                    <div className="relative mt-2">
+                      <input
+                        id="tech-area"
+                        type="text"
+                        value={techArea}
+                        data-validation-state={techAreaVisual.status}
+                        onChange={(e) => {
+                          setTechArea(e.target.value);
+                          clearTechServerError('area');
+                          if (e.target.value.length > 0) {
+                            markTechTouched('area');
+                          }
+                        }}
+                        onBlur={() => markTechTouched('area')}
+                        placeholder={copy.technicianForm.areaPlaceholder}
+                        className={`${validatedInputBaseClass} ${getValidationFieldClasses(
+                          techAreaVisual.status
+                        )}`}
+                      />
+                      {techAreaVisual.status === 'valid' && (
+                        <CheckCircle2
+                          data-testid="tech-area-valid-icon"
+                          className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-emerald-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
                   </div>
 
                   <div className="border-t border-white/[0.08] pt-5">

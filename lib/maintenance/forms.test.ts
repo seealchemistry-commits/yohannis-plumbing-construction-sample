@@ -6,6 +6,8 @@ import {
   buildWhatsAppHandoffUrl,
   formatClientMaintenanceSummary,
   formatTechnicianApplicationSummary,
+  getClientMaintenanceFieldVisualState,
+  getTechnicianFieldVisualState,
   validateClientMaintenanceInput,
   validateTechnicianApplicationInput,
 } from './forms';
@@ -81,6 +83,59 @@ test('validateTechnicianApplicationInput validates technician name, phone, exper
     en
   );
   assert.equal(valid.valid, true);
+});
+
+test('getClientMaintenanceFieldVisualState computes idle, invalid, and valid states cleanly', () => {
+  const am = getTranslations('am');
+  assert.deepEqual(getClientMaintenanceFieldVisualState('contactName', '', am), {
+    status: 'idle',
+    error: null,
+  });
+  assert.equal(
+    getClientMaintenanceFieldVisualState('contactName', 'ሀ', am).status,
+    'invalid'
+  );
+  assert.deepEqual(
+    getClientMaintenanceFieldVisualState('contactName', 'ዳዊት በቀለ', am),
+    { status: 'valid', error: null }
+  );
+  assert.equal(
+    getClientMaintenanceFieldVisualState('phone', '0912', am).status,
+    'invalid'
+  );
+  assert.deepEqual(
+    getClientMaintenanceFieldVisualState('phone', '0912453752', am),
+    { status: 'valid', error: null }
+  );
+  assert.deepEqual(
+    getClientMaintenanceFieldVisualState('location', 'ቦሌ መድኃኔዓለም', am),
+    { status: 'valid', error: null }
+  );
+  assert.deepEqual(
+    getClientMaintenanceFieldVisualState('notes', '', am, { touched: true }),
+    { status: 'idle', error: null }
+  );
+  assert.deepEqual(
+    getClientMaintenanceFieldVisualState('notes', '24/7 shift', am),
+    { status: 'valid', error: null }
+  );
+});
+
+test('getTechnicianFieldVisualState computes idle, invalid, and valid states cleanly', () => {
+  const en = getTranslations('en');
+  assert.equal(getTechnicianFieldVisualState('fullName', '', en).status, 'idle');
+  assert.equal(
+    getTechnicianFieldVisualState('specialty', 'PP-R Risers', en).status,
+    'valid'
+  );
+  assert.equal(
+    getTechnicianFieldVisualState('area', '', en, { touched: true }).status,
+    'idle'
+  );
+  assert.equal(
+    getTechnicianFieldVisualState('area', 'CMC', en).status,
+    'valid'
+  );
 });
 
 test('handoff link formatters encode Telegram and WhatsApp messages cleanly', () => {

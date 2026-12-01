@@ -45,6 +45,35 @@
     font-family: var(--font-display);
     color: #F8FAFC;
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  textarea:-webkit-autofill:active,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #F8FAFC;
+    -webkit-box-shadow: 0 0 0 1000px #0B0D11 inset !important;
+    box-shadow: 0 0 0 1000px #0B0D11 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input[data-validation-state="valid"]:-webkit-autofill,
+  input[data-validation-state="valid"]:-webkit-autofill:hover,
+  input[data-validation-state="valid"]:-webkit-autofill:focus,
+  textarea[data-validation-state="valid"]:-webkit-autofill,
+  textarea[data-validation-state="valid"]:-webkit-autofill:hover,
+  textarea[data-validation-state="valid"]:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F8FAFC !important;
+    -webkit-box-shadow: 0 0 0 1000px #081A14 inset !important;
+    box-shadow: 0 0 0 1000px #081A14 inset !important;
+  }
 }
 
 .tabular-nums {

@@ -171,11 +171,11 @@ function QuoteFormInner({
   const getInputBorderClass = (status: FieldValidationStatus): string => {
     switch (status) {
       case 'valid':
-        return 'border-emerald-500/60 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/25';
+        return 'border-emerald-500/60 bg-emerald-950/20 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/25';
       case 'invalid':
-        return 'border-red-500/75 focus:border-red-400 focus:ring-1 focus:ring-red-400/25';
+        return 'border-red-500/75 bg-[#0A0A0B] focus:border-red-400 focus:ring-1 focus:ring-red-400/25';
       default:
-        return 'border-white/[0.12] focus:border-[#F59E0B]';
+        return 'border-white/[0.12] bg-[#0A0A0B] focus:border-[#F59E0B]';
     }
   };
 
@@ -336,6 +336,7 @@ function QuoteFormInner({
               id="contact-name"
               type="text"
               value={fullName}
+              data-validation-state={fullNameVisual.status}
               aria-invalid={fullNameVisual.status === 'invalid'}
               aria-describedby={
                 fullNameVisual.error ? 'contact-name-error' : undefined
@@ -347,7 +348,7 @@ function QuoteFormInner({
               }}
               onBlur={() => markFieldTouched('fullName')}
               placeholder={t.contact.fullNamePlaceholder}
-              className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+              className={`min-h-[44px] w-full rounded-xl border py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
                 fullNameVisual.status
               )}`}
             />
@@ -385,6 +386,7 @@ function QuoteFormInner({
               id="contact-phone"
               type="tel"
               value={phone}
+              data-validation-state={phoneVisual.status}
               aria-invalid={phoneVisual.status === 'invalid'}
               aria-describedby={
                 phoneVisual.error ? 'contact-phone-error' : undefined
@@ -396,7 +398,7 @@ function QuoteFormInner({
               }}
               onBlur={() => markFieldTouched('phone')}
               placeholder={t.contact.phoneInputPlaceholder}
-              className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+              className={`min-h-[44px] w-full rounded-xl border py-2 pr-10 pl-3.5 font-mono text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
                 phoneVisual.status
               )}`}
             />
@@ -535,6 +537,7 @@ function QuoteFormInner({
             id="contact-subject"
             type="text"
             value={subject}
+            data-validation-state={subjectVisual.status}
             aria-invalid={subjectVisual.status === 'invalid'}
             aria-describedby={
               subjectVisual.error ? 'contact-subject-error' : undefined
@@ -546,7 +549,7 @@ function QuoteFormInner({
             }}
             onBlur={() => markFieldTouched('subject')}
             placeholder={t.contact.subjectPlaceholder}
-            className={`min-h-[44px] w-full rounded-xl border bg-[#0A0A0B] py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+            className={`min-h-[44px] w-full rounded-xl border py-2 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
               subjectVisual.status
             )}`}
           />
@@ -584,6 +587,7 @@ function QuoteFormInner({
             id="contact-message"
             rows={4}
             value={message}
+            data-validation-state={messageVisual.status}
             aria-invalid={messageVisual.status === 'invalid'}
             aria-describedby={
               messageVisual.error ? 'contact-message-error' : undefined
@@ -595,7 +599,7 @@ function QuoteFormInner({
             }}
             onBlur={() => markFieldTouched('message')}
             placeholder={t.contact.messagePlaceholder}
-            className={`w-full rounded-xl border bg-[#0A0A0B] py-2.5 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
+            className={`w-full rounded-xl border py-2.5 pr-10 pl-3.5 text-sm text-[#F8FAFC] placeholder:text-[#A1A8B3]/50 transition-colors duration-200 focus:outline-none ${getInputBorderClass(
               messageVisual.status
             )}`}
           />
